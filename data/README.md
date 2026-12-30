@@ -819,8 +819,8 @@ warning, stale and erroring files).
 
 Three series. `markel-advanced` (catalog series 37, 54 chapters) is
 `public` by the owner's decision (it was unlisted until 2026-12-30; the
-"advanced" in its id and title is the level of the class); 193 of its 221
-flags are `reviewed`, and the other 28 are published with their current
+"advanced" in its id and title is the level of the class); 196 of its 221
+flags are `reviewed`, and the other 25 are published with their current
 action. `walters` (catalog
 series 0, all 54 chapters) is `public` (Rabbi Walters gave permission); few
 of its flags are `reviewed`, and they decide what `/data/v1/study/` prints.
