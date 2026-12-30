@@ -616,8 +616,9 @@ build, and published in its [public edition](#publishing-tiers-v1study) in
 `dist/v1/study/` when its `series.json` says how: `"public"` (the teacher
 allowed it; listed in `study/index.json`, pages under `/study/`) or
 `"advanced"` (published unlisted; listed in `study/index-advanced.json`,
-pages under `/advanced/`). A series with neither is not published. No guide
-is in the Dart snapshot package.
+pages under `/advanced/`). A series with neither is not published. The
+Dart snapshot package holds the public ones, for programs that read its
+archive; they are not among its Flutter assets.
 
 ```
 study/
@@ -802,8 +803,8 @@ tier, and the two indexes share one schema.
 Only files with no error are written; a stale one is marked `"stale": true`.
 The build validates the files against the v1 schemas, and the Dart package
 has models for them (`StudyIndex`, `StudyGuide`; `DataUrls.studyIndex` and
-`DataUrls.studyAdvancedIndex`). The Dart snapshot package does not bundle
-them: the app fetches them.
+`DataUrls.studyAdvancedIndex`). The app fetches them: the Dart snapshot
+package holds the public ones, but not as assets, so apps don't bundle them.
 
 The unlisted study-beta export (`dist/study-beta/`, every series as written
 with its flags, at `/data/study-beta/v1/study/`) was removed in November

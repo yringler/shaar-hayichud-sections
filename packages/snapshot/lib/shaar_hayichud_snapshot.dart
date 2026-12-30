@@ -21,3 +21,9 @@ const snapshotFiles = [
   'chapters/',
   'alignments/chapters/',
 ];
+
+/// Files that are in the package but are not Flutter assets, so no app
+/// carries them: for programs that read the package's archive from pub.dev
+/// (the chassidus-archive's build). The public study guides, and every
+/// published outline in one file.
+const archiveOnlyFiles = ['study/', 'outlines.json'];

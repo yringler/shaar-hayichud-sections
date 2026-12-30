@@ -6,6 +6,7 @@
 // data/v1/snapshot.txt identifies the snapshot as "<version> <git sha>
 // <UTC time>"; apps drop network copies they cached under a different one.
 // The version defaults to the one in pubspec.yaml.
+import 'dart:convert';
 import 'dart:io';
 
 final packageDir = File.fromUri(Platform.script).parent.parent;
@@ -45,6 +46,9 @@ void main(List<String> args) {
     count += files.length;
   }
 
+  count += writeStudy(dist, out);
+  count += writeOutlines(dist, out);
+
   final version = args.isNotEmpty ? args.first : pubspecVersion();
   final sha = Process.runSync('git', [
     'rev-parse',
@@ -56,6 +60,47 @@ void main(List<String> args) {
   File('${out.path}/snapshot.txt').writeAsStringSync('$version $rev ${now}Z\n');
 
   stdout.writeln('Wrote $count files and snapshot.txt to ${out.path}');
+}
+
+/// The study guides that `study/index.json` lists: the public ones. The
+/// advanced series is published unlisted and must not get in here.
+int writeStudy(Directory dist, Directory out) {
+  final source = File('${dist.path}/study/index.json').readAsStringSync();
+  final index = jsonDecode(source) as Map<String, dynamic>;
+  Directory('${out.path}/study').createSync(recursive: true);
+  File('${out.path}/study/index.json').writeAsStringSync(source);
+  var count = 1;
+  for (final series in index['series'] as List) {
+    for (final chapter in (series as Map)['chapters'] as List) {
+      final path = (chapter as Map)['path'] as String;
+      final target = File('${out.path}/$path');
+      target.parent.createSync(recursive: true);
+      File('${dist.path}/$path').copySync(target.path);
+      count++;
+    }
+  }
+  return count;
+}
+
+/// Every published outline in one file, sorted by lecture ID (as files they
+/// are hundreds, under names that are lecture IDs).
+int writeOutlines(Directory dist, Directory out) {
+  final outlines =
+      Directory('${dist.path}/outlines')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .where((f) => f.path != '${dist.path}/outlines/index.json')
+          .map((f) => jsonDecode(f.readAsStringSync()) as Map<String, dynamic>)
+          .toList()
+        ..sort(
+          (a, b) =>
+              (a['lectureId'] as String).compareTo(b['lectureId'] as String),
+        );
+  File(
+    '${out.path}/outlines.json',
+  ).writeAsStringSync(jsonEncode({'schemaVersion': 1, 'outlines': outlines}));
+  return 1;
 }
 
 String pubspecVersion() {
