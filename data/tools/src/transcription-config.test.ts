@@ -27,10 +27,10 @@ describe('transcription config', () => {
     }
   });
 
-  it('allows the Walters class, its hidden originals, the edited other classes and Markel Advanced', () => {
+  it('allows the Walters class, its Original Series, the edited other classes and Markel Advanced', () => {
     assert.deepEqual(TRANSCRIPTION_SERIES.map((s) => s.title).sort(), [
       'Rabbi Benyamin Walters',
-      'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)',
+      'Rabbi Benyamin Walters Original Series',
       'Rabbi Benyamin Walters Other Classes - Edited',
       'Rabbi Markel Series (Advanced)',
     ]);
@@ -38,7 +38,7 @@ describe('transcription config', () => {
     const titles = (xs: typeof all) => [...new Set(xs.map((c) => c.ancestors[0]!.title))].sort();
     assert.deepEqual(titles(inScope), [
       'Rabbi Benyamin Walters',
-      'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)',
+      'Rabbi Benyamin Walters Original Series',
       'Rabbi Benyamin Walters Other Classes - Edited',
       'Rabbi Markel Series (Advanced)',
     ]);

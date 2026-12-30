@@ -16,5 +16,5 @@ NOTES-original.md, and the errors reviewers keep finding in NOTES-2020.md.
 The series is PUBLIC (`series.json` has `public`).
 
 The original class also covers chapters 1, 2 and 10. Those recordings are the
-hidden catalog series 127, and their guides are kept, unpublished, in
+extra catalog series 127, and their guides are kept, unpublished, in
 `study/walters-original/`. Do not cite them in this series.

@@ -197,7 +197,7 @@ describe('lecture contexts', () => {
   });
 
   // The Walters recordings were transcribed as three series and combined into
-  // one (:0, its hidden originals :127) in December 2026. `sofer` records where
+  // one (:0, its older originals :127) in December 2026. `sofer` records where
   // a transcription really is in the Sofer account, so theirs keeps the old
   // folder and title until `yarn transcribe --force` moves it there; dedup
   // needs only the "[<lecture id>]" at the end of the title.

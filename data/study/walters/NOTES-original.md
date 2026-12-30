@@ -2,7 +2,7 @@
 
 What a writer of this series' study files needs to know beyond
 `data/study/STYLE.md`. In catalog series 0, chapters 11-32
-(and the hidden series 127, chapters 1, 2 and 10). Written from chapters 1, 2 and 10-32; add to it as the files are
+(and the extra series 127, chapters 1, 2 and 10). Written from chapters 1, 2 and 10-32; add to it as the files are
 revised. The series is published publicly (`series.json` has `public`), so
 the sensitivity section below is not optional reading.
 

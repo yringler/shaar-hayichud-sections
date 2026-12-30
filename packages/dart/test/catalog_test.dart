@@ -35,10 +35,7 @@ void main() {
       '73',
       '127',
     ]);
-    expect(catalog.series.where((s) => s.isHidden).map((s) => s.id), [
-      '75',
-      '127',
-    ]);
+    expect(catalog.series.where((s) => s.isHidden).map((s) => s.id), ['75']);
     final marked = [
       ...catalog.allSections.where((s) => s.isExtra).map((s) => s.id),
       ...catalog.allLectures.where((l) => l.isExtra).map((l) => l.id),

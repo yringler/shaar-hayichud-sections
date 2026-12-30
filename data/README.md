@@ -130,8 +130,8 @@ and lines that start with `//`. Any other line must be one of these:
 | `### Title:N` | Starts a sub-section inside the current `##`, or inside the `#` if no `##` is open. |
 | `###` (bare) | Closes the current `###`. Later items attach to the open `##` or `#`. |
 | `teacher: Name` | Who teaches the series. Optional, at most once, directly after its `#` line. Series with the same teacher are one teacher to listeners: when the series a listener picked has no classes on a chapter, apps and the site quietly switch to another series of the same teacher there. Published as `teacher` on the catalog's series and on the lectures of `alignments/chapters/`. |
-| `extra` | Marks the heading it follows as extra: still published and reachable (its pages, URLs and IDs are unchanged), but not offered by default. Apps and the site list extra items after their siblings, collapsed behind "More". Optional, at most once, directly after any `#`, `##` or `###` heading (after its `teacher:` line, if any). It marks that section only; everything inside it is effectively extra too, so nothing inside may be marked again. Published as `"extra": true` on that section of the catalog (absent otherwise). Today the unedited copies of Rabbi Walters' other classes (`:73`) are extra, beside their edited ones; extra and hidden series sit at the end of the file so apps that predate the flags list them last. |
-| `hidden` | Marks a series that another one replaces with a newer or edited recording: listed nowhere, not even behind "More". The site makes no pages for it; it stays in the published catalog so that IDs saved on devices still resolve. Only directly after a `#` heading (after its `teacher:` line), instead of `extra`. Published as `"hidden": true` beside `"extra": true`, so an app that predates the flag keeps it behind "More". Today: the original recordings of chapters 1, 2 and 10 (`:127`) and the unedited 2020 class (`:75`). Do not add a hidden series to `audio-publish.json`. |
+| `extra` | Marks the heading it follows as extra: still published and reachable (its pages, URLs and IDs are unchanged), but not offered by default. Apps and the site list extra items after their siblings, collapsed behind "More". Optional, at most once, directly after any `#`, `##` or `###` heading (after its `teacher:` line, if any). It marks that section only; everything inside it is effectively extra too, so nothing inside may be marked again. Published as `"extra": true` on that section of the catalog (absent otherwise). Today the original recordings of Rabbi Walters' chapters 1, 2 and 10 (`:127`, "Original Series", which the 2020 ones replace) and the unedited copies of his other classes (`:73`) are extra; extra and hidden series sit at the end of the file so apps that predate the flags list them last. |
+| `hidden` | Marks a series that another one replaces with a newer or edited recording: listed nowhere, not even behind "More". The site makes no pages for it; it stays in the published catalog so that IDs saved on devices still resolve. Only directly after a `#` heading (after its `teacher:` line), instead of `extra`. Published as `"hidden": true` beside `"extra": true`, so an app that predates the flag keeps it behind "More". Today: the unedited 2020 class (`:75`). Do not add a hidden series to `audio-publish.json`, nor `:127`: its classes would be offered beside the newer ones on the chapter pages. |
 | `> folder/path` | Sets the CDN folder for the file lines that follow. It **persists** across headings until the next `>` line. It may contain `/`. |
 | `- Title` | Title for the **next** file line. Without one, the lecture is titled `Part N`, where N is its position among its parent's lectures. |
 | `@ lecture-id` | Explicit stable ID for the **next** file line. The rest of the line is the ID, spaces included. |
@@ -242,7 +242,7 @@ heading's `:N`; the tests check the title still matches `classes.txt`):
 
 | Series | Speaker labeling | Why |
 |--------|------------------|-----|
-| Rabbi Benyamin Walters (`:0`, and its hidden originals `:127`) | off (`num_speakers: 1`) | he is almost the only voice in all three recordings |
+| Rabbi Benyamin Walters (`:0`, and its Original Series `:127`) | off (`num_speakers: 1`) | he is almost the only voice in all three recordings |
 | Rabbi Markel Series (Advanced) (`:37`) | off (`num_speakers: 1`) | students are audible, but auto-detection did not separate them (below) |
 
 A series not listed (today the unedited Walters New Class (2020) and Other Classes, which
@@ -823,7 +823,7 @@ series 0, all 54 chapters) is `public` (Rabbi Walters gave permission); few
 of its flags are `reviewed`, and they decide what `/data/v1/study/` prints.
 It was three series until December 2026, one per recording (1-10, 11-32,
 33-54). `walters-original` keeps the guides of the original recordings of
-chapters 1, 2 and 10 (hidden series 127), unpublished. The earlier chapters were written from the
+chapters 1, 2 and 10 (extra series 127), unpublished. The earlier chapters were written from the
 classes, reviewed against the transcripts by a second agent, migrated to
 class-only phrase translations and rewritten as guide prose. Nobody has
 yet listened to the audio against the blocks, and tapes with only Sofer's

@@ -56,9 +56,9 @@ export const TRANSCRIPTION_SERIES: readonly SeriesTranscriptionConfig[] = [
   },
   {
     seriesId: '127',
-    title: 'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)',
+    title: 'Rabbi Benyamin Walters Original Series',
     speakers: { mode: 'off' },
-    note: 'Hidden: the original recordings that the 2020 ones replace. Only Rabbi Walters is audible.',
+    note: 'Behind "More": the original recordings that the 2020 ones replace. Only Rabbi Walters is audible.',
   },
   // Not in scope: the unedited originals, "Rabbi Benyamin Walters New Class
   // (2020)" (:75) and "Rabbi Benyamin Walters Other Classes" (:73); their

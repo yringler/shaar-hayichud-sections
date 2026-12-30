@@ -58,7 +58,7 @@ describe('build (real data/)', () => {
         // Recordings the series above have a newer or edited copy of: last for apps that predate the flags.
         ['75', 'Rabbi Benyamin Walters New Class (2020)', 'hidden'],
         ['73', 'Rabbi Benyamin Walters Other Classes', 'extra'],
-        ['127', 'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)', 'hidden'],
+        ['127', 'Rabbi Benyamin Walters Original Series', 'extra'],
       ],
     );
     // The three Walters recordings are one series, a class of the whole book:
