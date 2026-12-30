@@ -1,34 +1,208 @@
 // Audio class catalog — the single source of truth for every class recording.
 // Grammar and tooling: see data/README.md. Build: cd data/tools && yarn build-data
 
-# Rabbi Benyamin Walters Original Class:0
+# Rabbi Benyamin Walters:0
 teacher: Rabbi Benyamin Walters
-> Walters original 1 compact
+// One class through the whole book, put together from three recordings:
+// chapters 1-10 from the 2020 class, 11-32 from the original class, 33-54 from
+// the 5784 class. Where two cover a chapter, the newest is here; the original
+// recordings of chapters 1, 2 and 10 are in the hidden series :127 below.
 ### Introduction:1
+> Walters original 1 compact
 01 - Introduction-1.mp3:562.398667
 02 - Introduction-2.mp3:688.146667
 03 - Introduction-3.mp3:690.882667
 04 - Introduction-4.mp3:660.642667
 
 ### Cover Page:2
+> Walters original 1 compact
 05 - Cover Page-1.mp3:538.746667
 06 - Cover Page-2.mp3:486.834667
 
-## Chapters 10-15:3
-### Chapter 10:4
-07 - Chap- 10-1 Atmus Ohr Ein Sof (M).mp3:466.530667
-08 - Chap- 10-2 Atzmus Ohr Ein Sof (M).mp3:970.494667
-09 - Chap- 10-3 Atzmus Ohr Ein Sof (M).mp3:882.258667
-10 - Chap- 10-4  Atzmus Ohr Ein Sof (M).mp3:568.842667
-11 - Chap- 10-5  Atzmus Ohr Ein Sof (M).mp3:713.166667
-12 - Chap- 10-6 Atzmus Ohr Ein Sof (M).mp3:742.110667
-13 - Chap- 10-7  Atzmus Ohr Ein Sof (M).mp3:606.678667
-14 - Chap- 10-8  Atzmus Ohr Ein Sof (M).mp3:529.746667
-15 - Chap- 10-9  Atzmus Ohr Ein Sof (M).mp3:757.338667
-16 - Chap- 10-10  Atzmus Ohr Ein Sof (M) .mp3:877.794667
-17 - Chap- 10-11 Atzmus Ohr Ein Sof (M) (End).mp3:1033.170667
+## Chapters 1-10:90
+### Chapter 1:91
+> Walters 2020 Edited/Shaar HaYichud/Ch 01
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 001.m4a
+Shaar HaYichud 001.m4a:1958.2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 002.m4a
+Shaar HaYichud 002.m4a:1540.5
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 003.m4a
+Shaar HaYichud 003.m4a:1876.0
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 004.m4a
+Shaar HaYichud 004.m4a:1652.0
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 005.m4a
+Shaar HaYichud 005.m4a:1644.5
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 006.m4a
+Shaar HaYichud 006.m4a:1886.8
+@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 007.m4a
+Shaar HaYichud 007.m4a:2170.2
 
+### Chapter 2:92
+> Walters 2020 Edited/Shaar HaYichud/Ch 02
+@ Walters 2020 Edited/Shaar HaYichud/Ch 02/Shaar HaYichud 008.m4a
+Shaar HaYichud 008.m4a:1303.95
+@ Walters 2020 Edited/Shaar HaYichud/Ch 02/Shaar HaYichud 009.m4a
+Shaar HaYichud 009.m4a:2329.1
+
+### Chapter 3:93
+> Walters 2020 Edited/Shaar HaYichud/Ch 03
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 010.m4a
+Shaar HaYichud 010.m4a:1952.0
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 011.m4a
+Shaar HaYichud 011.m4a:1854.668
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 012.m4a
+Shaar HaYichud 012.m4a:1941.91
+
+### Reb Hillel on Chapter 3:94
+> Walters 2020 Edited/Shaar HaYichud/Ch 03
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 013.m4a
+Shaar HaYichud 013.m4a:2272.9
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 014.m4a
+Shaar HaYichud 014.m4a:2156.4
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 015.m4a
+Shaar HaYichud 015.m4a:2261.6
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 016.m4a
+Shaar HaYichud 016.m4a:2152.5
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 017.m4a
+Shaar HaYichud 017.m4a:2579.3
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 018.m4a
+Shaar HaYichud 018.m4a:1597.75
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 019.m4a
+Shaar HaYichud 019.m4a:2403.9
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 020.m4a
+Shaar HaYichud 020.m4a:2183.5
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 021.m4a
+Shaar HaYichud 021.m4a:1897.6
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 022.m4a
+Shaar HaYichud 022.m4a:2062.8
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 023.m4a
+Shaar HaYichud 023.m4a:2488.49
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 024.m4a
+Shaar HaYichud 024.m4a:1788.24
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 025.m4a
+Shaar HaYichud 025.m4a:1519.9
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 026.m4a
+Shaar HaYichud 026.m4a:1966.05
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 027.m4a
+Shaar HaYichud 027.m4a:2224.4
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 028.m4a
+Shaar HaYichud 028.m4a:1799.2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 029.m4a
+Shaar HaYichud 029.m4a:1889.9
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 030.m4a
+Shaar HaYichud 030.m4a:1753.7
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 031.m4a
+Shaar HaYichud 031.m4a:1758.67
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 032.m4a
+Shaar HaYichud 032.m4a:2190.0
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 033.m4a
+Shaar HaYichud 033.m4a:2342.65
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 034.m4a
+Shaar HaYichud 034.m4a:1271.5
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 035.m4a
+Shaar HaYichud 035.m4a:1903.49
+- Part 24 (pg 336)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 036 Reb Hillel ch 3 pg 336.mp3
+Shaar HaYichud 036 Reb Hillel ch 3 pg 336.mp3:1702.39
+- Part 25 (pg 337)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 037 Reb Hillel ch 3 pg 337.mp3
+Shaar HaYichud 037 Reb Hillel ch 3 pg 337.mp3:1471.2
+- Part 26 (pg 338)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 038 Reb Hillel ch 3 pg 338.mp3
+Shaar HaYichud 038 Reb Hillel ch 3 pg 338.mp3:1498.35
+- Part 27 (pg 338)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 039 Reb Hillel ch 3 pg 338.mp3
+Shaar HaYichud 039 Reb Hillel ch 3 pg 338.mp3:1498.86
+- Part 28 (pg 339)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 040 Reb Hillel ch 3 pg 339.mp3
+Shaar HaYichud 040 Reb Hillel ch 3 pg 339.mp3:1623.94
+- Part 29 (pg 339)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 041 Reb Hillel ch 3 pg 339.mp3
+Shaar HaYichud 041 Reb Hillel ch 3 pg 339.mp3:1773.4
+- Part 30 (pg 340)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 042 Reb Hillel ch 3 pg 340.mp3
+Shaar HaYichud 042 Reb Hillel ch 3 pg 340.mp3:1900.07
+- Part 31 (pg 341)
+@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 043 Reb Hillel ch 3 pg 341.mp3
+Shaar HaYichud 043 Reb Hillel ch 3 pg 341.mp3:2865.42
+
+### Chapter 4:95
+> Walters 2020 Edited/Shaar HaYichud/Ch 04
+- Part 1
+@ Walters 2020 Edited/Shaar HaYichud/Ch 04/Shaar HaYichud 044 ch 4 part 1.mp3
+Shaar HaYichud 044 ch 4 part 1.mp3:1875.36
+- Part 2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 04/Shaar HaYichud 045 ch 4 part 2.mp3
+Shaar HaYichud 045 ch 4 part 2.mp3:1787.72
+
+### Chapter 5:96
+> Walters 2020 Edited/Shaar HaYichud/Ch 05
+- Part 1
+@ Walters 2020 Edited/Shaar HaYichud/Ch 05/Shaar HaYichud 046 ch 5 part 1.mp3
+Shaar HaYichud 046 ch 5 part 1.mp3:1168.75
+- Part 2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 05/Shaar HaYichud 047 ch 5 part 2.mp3
+Shaar HaYichud 047 ch 5 part 2.mp3:2757.5
+
+### Chapter 6:97
+> Walters 2020 Edited/Shaar HaYichud/Ch 06
+- Part 1
+@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 048 ch 6 part 1.mp3
+Shaar HaYichud 048 ch 6 part 1.mp3:2034.43
+- Part 2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 049 ch 6 part 2.mp3
+Shaar HaYichud 049 ch 6 part 2.mp3:1500.492
+- Part 3
+@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 050 ch 6 part 3.mp3
+Shaar HaYichud 050 ch 6 part 3.mp3:1778.05
+- Part 4
+@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 051 ch 6 part 4.mp3
+Shaar HaYichud 051 ch 6 part 4.mp3:1229.872
+
+### Chapter 7:98
+> Walters 2020 Edited/Shaar HaYichud/Ch 07
+- Part 1
+@ Walters 2020 Edited/Shaar HaYichud/Ch 07/Shaar HaYichud 052 ch 7 part 1.mp3
+Shaar HaYichud 052 ch 7 part 1.mp3:1424.0
+- Part 2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 07/Shaar HaYichud 053 ch 7 part 2.mp3
+Shaar HaYichud 053 ch 7 part 2.mp3:2181.87
+
+### Chapter 8:99
+> Walters 2020 Edited/Shaar HaYichud/Ch 08
+- Part 1
+@ Walters 2020 Edited/Shaar HaYichud/Ch 08/Shaar HaYichud 054 ch 8 part 1.mp3
+Shaar HaYichud 054 ch 8 part 1.mp3:1504.2
+- Part 2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 08/Shaar HaYichud 055 ch 8 part 2.mp3
+Shaar HaYichud 055 ch 8 part 2.mp3:1333.893515
+
+### Chapter 9:100
+> Walters 2020 Edited/Shaar HaYichud
+@ Walters 2020 Edited/Shaar HaYichud/Shaar HaYichud 056 ch 9.mp3
+Shaar HaYichud 056 ch 9.mp3:1591.599864
+
+### Chapter 10:101
+> Walters 2020 Edited/Shaar HaYichud/Ch 10
+- Introduction and recap
+@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 057 ch 10 intro recap.mp3
+Shaar HaYichud 057 ch 10 intro recap.mp3:376.256145
+- Part 1
+@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 058 ch 10 part 1.mp3
+Shaar HaYichud 058 ch 10 part 1.mp3:1914.970975
+- Part 2
+@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 059 ch 10 part 2.mp3
+Shaar HaYichud 059 ch 10 part 2.mp3:1566.4
+- Part 3
+@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 060 ch 10 part 3.mp3
+Shaar HaYichud 060 ch 10 part 3.mp3:2268.2
+- Recap and extension
+@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 061 ch 10 recap and extension.mp3
+Shaar HaYichud 061 ch 10 recap and extension.mp3:1080.792789
+
+## Chapters 11-15:3
 ### Chapter 11:5
+> Walters original 1 compact
 18 - Chap- 11-1 Atzmus Ohr Ein Sof (N).mp3:747.870667
 19 - Chap- 11-2  Atzmus Ohr Ein Sof (N).mp3:742.362667
 20 - Chap- 11-3 Atzmus Ohr Ein Sof (N).mp3:781.134667
@@ -37,6 +211,7 @@ teacher: Rabbi Benyamin Walters
 23 - Chap- 11-6 Atzmus Ohr Ein Sof (N)(End).mp3:527.370667
 
 ### Chapter 12:6
+> Walters original 1 compact
 24 - Chap- 12-1 Tzimztum-Reshimu (M).mp3:651.426667
 25 - Chap- 12-2 Tzimtzum-Reshimu (M).mp3:734.442667
 26 - Chap- 12-3  Tzimtzum-Reshimu (M).mp3:792.834667
@@ -45,6 +220,7 @@ teacher: Rabbi Benyamin Walters
 29 - Chap- 12-6 Tzimtzum-Reshimu (M) (End).mp3:886.542667
 
 ### Chapter 13:7
+> Walters original 1 compact
 30 - Chap- 13-1  Tzimtzum-Reshimu (N).mp3:636.054667
 31 - Chap- 13-2 Tzimtzum-Reshimu (N).mp3:596.814667
 32 - Chap- 13-3 Tzimtzum-Reshimu (N).mp3:666.222667
@@ -52,6 +228,7 @@ teacher: Rabbi Benyamin Walters
 34 - Chap- 13-5 Tzimtzum-Reshimu (N) (End).mp3:762.558667
 
 ### Chapter 14:8
+> Walters original 1 compact
 35 - Chap- 14-1 The Kav (M).mp3:631.950667
 36 - Chap- 14-2  The Kav (M).mp3:700.386667
 37 - Chap- 14-3 The Kav (M).mp3:769.218667
@@ -59,6 +236,7 @@ teacher: Rabbi Benyamin Walters
 39 - Chap- 14-5 The Kav (M) (End).mp3:657.186667
 
 ### Chapter 15:9
+> Walters original 1 compact
 40 - Chap- 15-1 The Kav (N).mp3:807.198667
 41 - Chap- 15-2 The Kav (N).mp3:730.194667
 42 - Chap- 15-3 The Kav (N).mp3:578.922667
@@ -68,17 +246,20 @@ teacher: Rabbi Benyamin Walters
 46 - Chap- 15-7 The Kav (N) (End).mp3:834.738667
 
 ### Chapter 15 Q and A:10
+> Walters original 1 compact
 47 - Q and A on 15-a.mp3:493.710667
 48 - Q and A on 15-b.mp3:683.754667
 
 ## Chapters 16-22:11
 ### Chapter 16:12
+> Walters original 1 compact
 49 - Chap- 16-1  Igul Gadol.mp3:789.918667
 50 - Chap- 16-2  Igul Gadol .mp3:789.810667
 51 - Chap- 16-3  Igul Gadol.mp3:775.626667
 52 - Chap- 16-4  Igul Gadol (End).mp3:762.774667
 
 ### Chapter 17:13
+> Walters original 1 compact
 53 - Chap- 17-1 Igullim-Yosher .mp3:740.382667
 54 - Chap- 17-2 Igullim-Yosher.mp3:807.306667
 55 - Chap- 17-3 Igullim-Yosher.mp3:744.090667
@@ -90,12 +271,14 @@ teacher: Rabbi Benyamin Walters
 61 - Chap- 17-9 Igullim-Yosher (End).mp3:824.946667
 
 ### Chapter 18:14
+> Walters original 1 compact
 62 - Chap- 18-1 Adam Kadmon.mp3:689.874667
 63 - Chap-18-2 Adam Kadmon .mp3:812.850667
 64 - Chap- 18-3 Adam Kadmon.mp3:746.610667
 65 - Chap- 18-4 Adam Kadmon (End).mp3:859.110667
 
 ### Chapter 19:15
+> Walters original 1 compact
 66 - Chap- 19-1 Ak to Atzilus.mp3:637.098667
 67 - Chap- 19-2 Ak to Atzilus.mp3:724.722667
 68 - Chap- 19-3  Ak to Atzilus.mp3:555.702667
@@ -104,6 +287,7 @@ teacher: Rabbi Benyamin Walters
 71 - Chap- 19-6 Ak to Atzilus  (End).mp3:463.542667
 
 ### Chapter 20:16
+> Walters original 1 compact
 72 - Chap- 20-1 Tikun-Tohu.mp3:642.606667
 73 - Chap- 20-2 Tikun-Tohu.mp3:738.114667
 74 - Chap- 20-3 Tikun-Tohu.mp3:689.046667
@@ -111,12 +295,14 @@ teacher: Rabbi Benyamin Walters
 76 - Chap- 20-5 Tikun-Tohu (End).mp3:462.894667
 
 ### Chapter 21:17
+> Walters original 1 compact
 77 - Chap- 21-1  Gimel Kavin.mp3:668.022667
 78 - Chap- 21-2  Gimel Kavin.mp3:805.938667
 79 - Chap- 21-3  Gimel Kavin.mp3:806.082667
 80 - Chap- 21-4 Gimel Kavin (End).mp3:536.514667
 
 ### Chapter 22:18
+> Walters original 1 compact
 81 - Chap- 22-1 Hiskalelus of Sefiros.mp3:847.302667
 82 - Chap- 22-2 Hiskalelus of Sefiros.mp3:639.006667
 83 - Chap- 22-3 Hiskalelus of Sefiros.mp3:757.086667
@@ -125,9 +311,236 @@ teacher: Rabbi Benyamin Walters
 86 - Chap- 22-6 Hiskalelus of Sefiros .mp3:872.178667
 87 - Chap- 22-7 Hiskalelus of Sefiros .mp3:805.434667
 88 - Chap- 22-8 Hiskalelus of Sefiros (End).mp3:835.098667
+
+## Chapters 23 and 24:20
+### Chapter 23:21
+> Walters original 2
+01 - Chap- 23-1 Keser (M).mp3:887.8295
+02 - Chap- 23-2 Keser (M) .mp3:624.228
+03 - Chap- 23-3 Keser (M)  .mp3:751.33975
+04 - Chap- 23-4 Keser (M) (End).mp3:994.09575
+
+### Chapter 24:22
+> Walters original 2
+05 - Chap- 24-1 Keser (N).mp3:721.14225
+06 - Chap- 24-2 Keser (N) .mp3:542.69975
+07 - Chap- 24-3 Keser (N).mp3:584.6785
+08 - Chap- 24-4 Keser (N) (End).mp3:494.81725
+
+## Chapters 25-32:26
+### Chapter 25:27
+> Walters original 2
+24 - Chap- 25-1 Keser to AvA.mp3:950.07925
+25 - Chap- 25-2 Keser to AvA.mp3:889.867
+26 - Chap- 25-3 Keser to AvA.mp3:527.7055
+27 - Chap- 25-4 Keser to AvA.mp3:668.9235
+28 - Chap- 25-5 Keser to AvA.mp3:559.31375
+29 - Chap- 25-6 Keser to AvA (End).mp3:714.899
+
+### Chapter 26:28
+> Walters original 2
+30 - Chap- 26-1 Yichudei AvA.mp3:749.25
+31 - Chap- 26-2 Yichudei AvA.mp3:935.79025
+32 - Chap- 26-3 Yichudei AvA.mp3:764.34875
+33 - Chap- 26-4 Yichudei AvA.mp3:596.538
+34 - Chap- 26-5 Yichudei AvA.mp3:766.2035
+35 - Chap- 26-6 Yichudei AvA.mp3:582.5365
+36 - Chap- 26-7 Yichudei AvA.mp3:703.43125
+37 - Chap- 26-8 Yichudei AvA.mp3:608.1365
+38 - Chap- 26-9 Yichudei AvA (End).mp3:486.406
+
+### Chapter 27:29
+> Walters original 2
+39 - Chap- 27-1 Oros and Keilim (M).mp3:930.43525
+40 - Chap- 27-2 Oros and Keilim (M).mp3:914.52675
+41 - Chap- 27-3 Oros and Keilim (M).mp3:666.468
+42 - Chap- 27-4 Oros and Keilim (M).mp3:523.4475
+43 - Chap- 27-5 Oros and Keilim (M).mp3:845.5635
+44 - Chap- 27-6 Oros and Keilim (M).mp3:662.78475
+45 - Chap- 27-7 Oros and Keilim (M).mp3:687.65325
+46 - Chap- 27-8 Oros and Keilim (M) (End).mp3:559.00025
+
+### Chapter 28:30
+> Walters original 2
+47 - Chap- 28-1 Oros and Keilim (N).mp3:958.125
+48 - Chap- 28-2 Oros and Keilim (N).mp3:583.65975
+49 - Chap- 28-3 Oros and Keilim (N).mp3:590.81725
+50 - Chap- 28-4 Oros and Keilim (N).mp3:818.63125
+51 - Chap- 28-5 Oros and Keilim (N).mp3:957.75925
+52 - Chap- 28-6 Oros and Keilim (N).mp3:854.628
+53 - Chap- 28-7 Oros and Keilim (N).mp3:506.677
+54 - Chap- 28-8 Oros and Keilim (N) (End).mp3:571.90475
+
+### More on Chapter 28:31
+> Walters original 2
+55 - More on Chap- 28-A.mp3:621.5635
+56 - More on Chap- 28-B.mp3:643.846
+
+### Chapter 29:32
+> Walters original 2
+57 - Chap- 29-1 Gvul biKoach and Gvul biPoel.mp3:782.948
+58 - Chap- 29-2 Gvul biKoach and Gvul biPoel.mp3:648.83525
+59 - Chap- 29-3 Gvul biKoach and Gvul biPoel.mp3:819.04925
+60 - Chap- 29-4 Gvul biKoach and Gvul biPoel.mp3:831.0915
+61 - Chap- 29-5 Gvul biKoach and Gvul biPoel (End).mp3:441.1095
+
+### Chapter 30:33
+> Walters original 2
+62 - Chap- 30-1 Pnimius Emztous and Chitzonius of Keilim.mp3:692.35525
+63 - Chap- 30-2 Pnimius Emztous and Chitzonius of Keilim.mp3:460.414
+64 - Chap- 30-3 Pnimius Emztous and Chitzonius of Keilim.mp3:817.299
+65 - Chap- 30-4 Pnimius Emztous and Chitzonius of Keilim.mp3:744.757
+66 - Chap- 30-5 Pnimius Emztous and Chitzonius of Keilim (End).mp3:556.1005
+
+### Chapter 31:34
+> Walters original 2
+67 - Chap- 31-1 Hiskalelus and Tikun in Keilim.mp3:621.276
+68 - Chap- 31-2 Hiskalelus and Tikun in the Keilim.mp3:606.4385
+69 - Chap- 31-3 Hiskalelus and Tikun in the Keilim.mp3:728.19525
+70 - Chap- 31-4 Hiskalelus and Tikun in the Keilim (End).mp3:492.88425
+
+### Chapter 32:35
+> Walters original 2
+71 - Chap- 32-1 Hamshacha from AvA to ZA .mp3:802.64425
+72 - Chap- 32-2 Hamshacha from AvA to ZA .mp3:946.00425
+73 - Chap- 32-3 Hamshacha from AvA to ZA .mp3:536.2215
+74 - Chap- 32-4 Hamshacha from AvA to ZA .mp3:679.8165
+75 - Chap- 32-5 Hamshacha from AvA to ZA .mp3:776.93975
+76 - Chap- 32-6 Hamshacha from AvA to ZA .mp3:533.9225
+77 - Chap- 32-7 Hamshacha from AvA to ZA  (End).mp3:482.74875
+
+## Chapters 33-54:104
+### Chapter 33:105
+> Walters 5784 Edited/Ch 33
+@ Walters 5784 Edited/Ch 33/033.1 Shaar HaYichud ch 33 part 1.mp3
+033.1 Shaar HaYichud ch 33 part 1.mp3:3699.5
+@ Walters 5784 Edited/Ch 33/033.2 Shaar HaYichud ch 33 part 2.mp3
+033.2 Shaar HaYichud ch 33 part 2.mp3:3643.8
+
+### Chapter 34:106
+> Walters 5784 Edited
+@ Walters 5784 Edited/034 Shaar HaYichud ch 34.mp3
+034 Shaar HaYichud ch 34.mp3:5464.7
+
+### Chapter 35:107
+> Walters 5784 Edited
+@ Walters 5784 Edited/035 Shaar HaYichud ch 35.mp3
+035 Shaar HaYichud ch 35.mp3:4584.7
+
+### Chapter 36:108
+> Walters 5784 Edited
+@ Walters 5784 Edited/036 Shaar HaYichud ch 36 enhanced.mp3
+036 Shaar HaYichud ch 36 enhanced.mp3:2600.3
+
+### Chapter 37:109
+> Walters 5784 Edited/Ch 37
+@ Walters 5784 Edited/Ch 37/037.1 Shaar HaYichud ch 37.1 enhanced.mp3
+037.1 Shaar HaYichud ch 37.1 enhanced.mp3:2077.5
+@ Walters 5784 Edited/Ch 37/037.2 Shaar HaYichud ch 37.2 enhanced.mp3
+037.2 Shaar HaYichud ch 37.2 enhanced.mp3:2474.6
+
+### Chapter 38:110
+> Walters 5784 Edited
+@ Walters 5784 Edited/038 Shaar HaYichud ch 38 enhanced.mp3
+038 Shaar HaYichud ch 38 enhanced.mp3:3549.1
+
+### Chapter 39:111
+> Walters 5784 Edited/Ch 39
+@ Walters 5784 Edited/Ch 39/039 Shaar HaYichud ch 39.1 enhanced.mp3
+039 Shaar HaYichud ch 39.1 enhanced.mp3:1444.0
+@ Walters 5784 Edited/Ch 39/039 Shaar HaYichud ch 39.2 enhanced.mp3
+039 Shaar HaYichud ch 39.2 enhanced.mp3:1484.5
+
+### Chapter 40:112
+> Walters 5784 Edited/Ch 40
+@ Walters 5784 Edited/Ch 40/040 Shaar HaYichud ch 40.1 ehanced.mp3
+040 Shaar HaYichud ch 40.1 ehanced.mp3:3087.3
+@ Walters 5784 Edited/Ch 40/040 Shaar HaYichud ch 40.2 enhanced.mp3
+040 Shaar HaYichud ch 40.2 enhanced.mp3:1173.8
+
+### Chapter 41:113
+> Walters 5784 Edited
+@ Walters 5784 Edited/041 Shaar HaYichud ch 41 enhanced.mp3
+041 Shaar HaYichud ch 41 enhanced.mp3:2795.4
+
+### Chapter 42:114
+> Walters 5784 Edited
+@ Walters 5784 Edited/042 Shaar HaYichud ch 42 enhanced.mp3
+042 Shaar HaYichud ch 42 enhanced.mp3:2232.8
+
+### Chapter 43:115
+> Walters 5784 Edited
+@ Walters 5784 Edited/043 Shaar HaYichud ch 43.mp3
+043 Shaar HaYichud ch 43.mp3:2569.7
+
+### Chapter 44:116
+> Walters 5784 Edited
+@ Walters 5784 Edited/044 Shaar HaYichud ch 44.mp3
+044 Shaar HaYichud ch 44.mp3:4714.8
+
+### Chapter 45:117
+> Walters 5784 Edited/Ch 45
+@ Walters 5784 Edited/Ch 45/045 Shaar HaYichud ch 45.1.mp3
+045 Shaar HaYichud ch 45.1.mp3:3133.8
+@ Walters 5784 Edited/Ch 45/045 Shaar HaYichud ch 45.2.mp3
+045 Shaar HaYichud ch 45.2.mp3:1281.4
+
+### Chapter 46:118
+> Walters 5784 Edited/Ch 46
+@ Walters 5784 Edited/Ch 46/046 Shaar HaYichud ch 46.1.mp3
+046 Shaar HaYichud ch 46.1.mp3:3514.1
+@ Walters 5784 Edited/Ch 46/046 Shaar HaYichud ch 46.2.mp3
+046 Shaar HaYichud ch 46.2.mp3:2156.0
+
+### Chapter 47:119
+> Walters 5784 Edited/Ch 47
+@ Walters 5784 Edited/Ch 47/047 Shaar HaYichud ch 47.1.mp3
+047 Shaar HaYichud ch 47.1.mp3:2266.3
+@ Walters 5784 Edited/Ch 47/047 Shaar HaYichud ch 47.2.mp3
+047 Shaar HaYichud ch 47.2.mp3:1270.3
+
+### Chapter 48:120
+> Walters 5784 Edited
+@ Walters 5784 Edited/048 Shaar HaYichud ch 48.mp3
+048 Shaar HaYichud ch 48.mp3:3275.0
+
+### Chapter 49:121
+> Walters 5784 Edited
+@ Walters 5784 Edited/049 Shaar HaYichud ch 49.mp3
+049 Shaar HaYichud ch 49.mp3:2759.4
+
+### Chapter 50:122
+> Walters 5784 Edited
+@ Walters 5784 Edited/050 Shaar HaYichud ch 50.mp3
+050 Shaar HaYichud ch 50.mp3:2312.0
+
+### Chapter 51:123
+> Walters 5784 Edited
+@ Walters 5784 Edited/051 Shaar HaYichud ch 51.mp3
+051 Shaar HaYichud ch 51.mp3:2519.6
+
+### Chapter 52:124
+> Walters 5784 Edited
+@ Walters 5784 Edited/052 Shaar HaYichud ch 52.mp3
+052 Shaar HaYichud ch 52.mp3:3585.8
+
+### Chapter 53:125
+> Walters 5784 Edited/Ch 53
+@ Walters 5784 Edited/Ch 53/053 Shaar HaYichud ch 53.1.mp3
+053 Shaar HaYichud ch 53.1.mp3:2351.8
+@ Walters 5784 Edited/Ch 53/053 Shaar HaYichud ch 53.2.mp3
+053 Shaar HaYichud ch 53.2.mp3:1086.5
+
+### Chapter 54:126
+> Walters 5784 Edited
+- Part 1, with a siyum
+@ Walters 5784 Edited/054 Shaar HaYichud ch 54 with siyum.mp3
+054 Shaar HaYichud ch 54 with siyum.mp3:6005.5
+
 ##
 
 ### First Addendum:19
+> Walters original 1 compact
 - Tips to Understand the Book
 89 - Tips to Understand the Book.mp3:153.618667
 - Davening and Hisbonenus.
@@ -151,115 +564,8 @@ teacher: Rabbi Benyamin Walters
 - Zohar and Moshiach
 99 - Zohar and Moshiach.mp3:90.870667
 
-## Chapters 23 and 24:20
-> Walters original 2
-### Chapter 23:21
-01 - Chap- 23-1 Keser (M).mp3:887.8295
-02 - Chap- 23-2 Keser (M) .mp3:624.228
-03 - Chap- 23-3 Keser (M)  .mp3:751.33975
-04 - Chap- 23-4 Keser (M) (End).mp3:994.09575
-
-### Chapter 24:22
-05 - Chap- 24-1 Keser (N).mp3:721.14225
-06 - Chap- 24-2 Keser (N) .mp3:542.69975
-07 - Chap- 24-3 Keser (N).mp3:584.6785
-08 - Chap- 24-4 Keser (N) (End).mp3:494.81725
-
-## Chapters 1 and 2:23
-### Chapter 1:24
-09 - Chap- 1-1 Chochmah Binah Daas.mp3:711.21575
-10 - Chap- 1-2 Chochmah Binah Daas.mp3:835.40175
-11 - Chap- 1-3 Chochma Binah Daas.mp3:784.48925
-12 - Chap- 1-4  Chochmah Binah Daas.mp3:858.85975
-13 - Chap- 1-5 Chochmah Binah Daas.mp3:1008.228
-14 - Chap- 1-6 Chochmah Binah Daas.mp3:655.2875
-15 - Chap- 1-7 Chochmah Binah Daas.mp3:851.9635
-16 - Chap- 1-8 Chochmah Binah Daas.mp3:572.2965
-17 - Chap- 1-9 Chochmah Binah Daas.mp3:783.44425
-18 - Chap- 1-10 Chochmah Binah Daas (End).mp3:829.498
-
-### Chapter 2:25
-19 - Chap- 2-1 Yisroel Saba and Tvunah .mp3:664.8745
-20 - Chap- 2-2 Yisroel Saba and Tvunah.mp3:564.277
-21 - Chap- 2-3 Yisroel Saba and Tvunah.mp3:617.67125
-22 - Chap- 2-4 Yisroel Saba and Tvunah.mp3:726.7585
-23 - Chap- 2-5 Yisroel Saba and Tvunah (End).mp3:841.48825
-
-## Chapters 25-32:26
-### Chapter 25:27
-24 - Chap- 25-1 Keser to AvA.mp3:950.07925
-25 - Chap- 25-2 Keser to AvA.mp3:889.867
-26 - Chap- 25-3 Keser to AvA.mp3:527.7055
-27 - Chap- 25-4 Keser to AvA.mp3:668.9235
-28 - Chap- 25-5 Keser to AvA.mp3:559.31375
-29 - Chap- 25-6 Keser to AvA (End).mp3:714.899
-
-### Chapter 26:28
-30 - Chap- 26-1 Yichudei AvA.mp3:749.25
-31 - Chap- 26-2 Yichudei AvA.mp3:935.79025
-32 - Chap- 26-3 Yichudei AvA.mp3:764.34875
-33 - Chap- 26-4 Yichudei AvA.mp3:596.538
-34 - Chap- 26-5 Yichudei AvA.mp3:766.2035
-35 - Chap- 26-6 Yichudei AvA.mp3:582.5365
-36 - Chap- 26-7 Yichudei AvA.mp3:703.43125
-37 - Chap- 26-8 Yichudei AvA.mp3:608.1365
-38 - Chap- 26-9 Yichudei AvA (End).mp3:486.406
-
-### Chapter 27:29
-39 - Chap- 27-1 Oros and Keilim (M).mp3:930.43525
-40 - Chap- 27-2 Oros and Keilim (M).mp3:914.52675
-41 - Chap- 27-3 Oros and Keilim (M).mp3:666.468
-42 - Chap- 27-4 Oros and Keilim (M).mp3:523.4475
-43 - Chap- 27-5 Oros and Keilim (M).mp3:845.5635
-44 - Chap- 27-6 Oros and Keilim (M).mp3:662.78475
-45 - Chap- 27-7 Oros and Keilim (M).mp3:687.65325
-46 - Chap- 27-8 Oros and Keilim (M) (End).mp3:559.00025
-
-### Chapter 28:30
-47 - Chap- 28-1 Oros and Keilim (N).mp3:958.125
-48 - Chap- 28-2 Oros and Keilim (N).mp3:583.65975
-49 - Chap- 28-3 Oros and Keilim (N).mp3:590.81725
-50 - Chap- 28-4 Oros and Keilim (N).mp3:818.63125
-51 - Chap- 28-5 Oros and Keilim (N).mp3:957.75925
-52 - Chap- 28-6 Oros and Keilim (N).mp3:854.628
-53 - Chap- 28-7 Oros and Keilim (N).mp3:506.677
-54 - Chap- 28-8 Oros and Keilim (N) (End).mp3:571.90475
-
-### More on Chapter 28:31
-55 - More on Chap- 28-A.mp3:621.5635
-56 - More on Chap- 28-B.mp3:643.846
-
-### Chapter 29:32
-57 - Chap- 29-1 Gvul biKoach and Gvul biPoel.mp3:782.948
-58 - Chap- 29-2 Gvul biKoach and Gvul biPoel.mp3:648.83525
-59 - Chap- 29-3 Gvul biKoach and Gvul biPoel.mp3:819.04925
-60 - Chap- 29-4 Gvul biKoach and Gvul biPoel.mp3:831.0915
-61 - Chap- 29-5 Gvul biKoach and Gvul biPoel (End).mp3:441.1095
-
-### Chapter 30:33
-62 - Chap- 30-1 Pnimius Emztous and Chitzonius of Keilim.mp3:692.35525
-63 - Chap- 30-2 Pnimius Emztous and Chitzonius of Keilim.mp3:460.414
-64 - Chap- 30-3 Pnimius Emztous and Chitzonius of Keilim.mp3:817.299
-65 - Chap- 30-4 Pnimius Emztous and Chitzonius of Keilim.mp3:744.757
-66 - Chap- 30-5 Pnimius Emztous and Chitzonius of Keilim (End).mp3:556.1005
-
-### Chapter 31:34
-67 - Chap- 31-1 Hiskalelus and Tikun in Keilim.mp3:621.276
-68 - Chap- 31-2 Hiskalelus and Tikun in the Keilim.mp3:606.4385
-69 - Chap- 31-3 Hiskalelus and Tikun in the Keilim.mp3:728.19525
-70 - Chap- 31-4 Hiskalelus and Tikun in the Keilim (End).mp3:492.88425
-
-### Chapter 32:35
-71 - Chap- 32-1 Hamshacha from AvA to ZA .mp3:802.64425
-72 - Chap- 32-2 Hamshacha from AvA to ZA .mp3:946.00425
-73 - Chap- 32-3 Hamshacha from AvA to ZA .mp3:536.2215
-74 - Chap- 32-4 Hamshacha from AvA to ZA .mp3:679.8165
-75 - Chap- 32-5 Hamshacha from AvA to ZA .mp3:776.93975
-76 - Chap- 32-6 Hamshacha from AvA to ZA .mp3:533.9225
-77 - Chap- 32-7 Hamshacha from AvA to ZA  (End).mp3:482.74875
-##
-
 ### Second Addendum:36
+> Walters original 2
 - Yesh Meayin
 78 - Yesh Meayin.mp3:645.0215
 - Even an Animal Can See
@@ -646,214 +952,6 @@ teacher: Rabbi Yossi Markel
 @ 234 Tape59-Side1 Ch54 end.mp3
 234 Tape59-Side1 Ch54 end (edited).mp3:1718.856
 
-# Rabbi Benyamin Walters New Class (2020) - Edited:90
-teacher: Rabbi Benyamin Walters
-## Ch 1:91
-> Walters 2020 Edited/Shaar HaYichud/Ch 01
-- 001
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 001.m4a
-Shaar HaYichud 001.m4a:1958.2
-- 002
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 002.m4a
-Shaar HaYichud 002.m4a:1540.5
-- 003
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 003.m4a
-Shaar HaYichud 003.m4a:1876.0
-- 004
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 004.m4a
-Shaar HaYichud 004.m4a:1652.0
-- 005
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 005.m4a
-Shaar HaYichud 005.m4a:1644.5
-- 006
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 006.m4a
-Shaar HaYichud 006.m4a:1886.8
-- 007
-@ Walters 2020 Edited/Shaar HaYichud/Ch 01/Shaar HaYichud 007.m4a
-Shaar HaYichud 007.m4a:2170.2
-## Ch 2:92
-> Walters 2020 Edited/Shaar HaYichud/Ch 02
-- 008
-@ Walters 2020 Edited/Shaar HaYichud/Ch 02/Shaar HaYichud 008.m4a
-Shaar HaYichud 008.m4a:1303.95
-- 009
-@ Walters 2020 Edited/Shaar HaYichud/Ch 02/Shaar HaYichud 009.m4a
-Shaar HaYichud 009.m4a:2329.1
-## Ch 3:93
-> Walters 2020 Edited/Shaar HaYichud/Ch 03
-- 010
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 010.m4a
-Shaar HaYichud 010.m4a:1952.0
-- 011
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 011.m4a
-Shaar HaYichud 011.m4a:1854.668
-- 012
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 012.m4a
-Shaar HaYichud 012.m4a:1941.91
-## Reb Hillel - Ch 3:94
-> Walters 2020 Edited/Shaar HaYichud/Ch 03
-- 013
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 013.m4a
-Shaar HaYichud 013.m4a:2272.9
-- 014
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 014.m4a
-Shaar HaYichud 014.m4a:2156.4
-- 015
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 015.m4a
-Shaar HaYichud 015.m4a:2261.6
-- 016
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 016.m4a
-Shaar HaYichud 016.m4a:2152.5
-- 017
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 017.m4a
-Shaar HaYichud 017.m4a:2579.3
-- 018
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 018.m4a
-Shaar HaYichud 018.m4a:1597.75
-- 019
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 019.m4a
-Shaar HaYichud 019.m4a:2403.9
-- 020
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 020.m4a
-Shaar HaYichud 020.m4a:2183.5
-- 021
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 021.m4a
-Shaar HaYichud 021.m4a:1897.6
-- 022
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 022.m4a
-Shaar HaYichud 022.m4a:2062.8
-- 023
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 023.m4a
-Shaar HaYichud 023.m4a:2488.49
-- 024
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 024.m4a
-Shaar HaYichud 024.m4a:1788.24
-- 025
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 025.m4a
-Shaar HaYichud 025.m4a:1519.9
-- 026
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 026.m4a
-Shaar HaYichud 026.m4a:1966.05
-- 027
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 027.m4a
-Shaar HaYichud 027.m4a:2224.4
-- 028
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 028.m4a
-Shaar HaYichud 028.m4a:1799.2
-- 029
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 029.m4a
-Shaar HaYichud 029.m4a:1889.9
-- 030
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 030.m4a
-Shaar HaYichud 030.m4a:1753.7
-- 031
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 031.m4a
-Shaar HaYichud 031.m4a:1758.67
-- 032
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 032.m4a
-Shaar HaYichud 032.m4a:2190.0
-- 033
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 033.m4a
-Shaar HaYichud 033.m4a:2342.65
-- 034
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 034.m4a
-Shaar HaYichud 034.m4a:1271.5
-- 035
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 035.m4a
-Shaar HaYichud 035.m4a:1903.49
-- 036 pg 336
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 036 Reb Hillel ch 3 pg 336.mp3
-Shaar HaYichud 036 Reb Hillel ch 3 pg 336.mp3:1702.39
-- 037 pg 337
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 037 Reb Hillel ch 3 pg 337.mp3
-Shaar HaYichud 037 Reb Hillel ch 3 pg 337.mp3:1471.2
-- 038 pg 338
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 038 Reb Hillel ch 3 pg 338.mp3
-Shaar HaYichud 038 Reb Hillel ch 3 pg 338.mp3:1498.35
-- 039 pg 338
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 039 Reb Hillel ch 3 pg 338.mp3
-Shaar HaYichud 039 Reb Hillel ch 3 pg 338.mp3:1498.86
-- 040 pg 339
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 040 Reb Hillel ch 3 pg 339.mp3
-Shaar HaYichud 040 Reb Hillel ch 3 pg 339.mp3:1623.94
-- 041 pg 339
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 041 Reb Hillel ch 3 pg 339.mp3
-Shaar HaYichud 041 Reb Hillel ch 3 pg 339.mp3:1773.4
-- 042 pg 340
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 042 Reb Hillel ch 3 pg 340.mp3
-Shaar HaYichud 042 Reb Hillel ch 3 pg 340.mp3:1900.07
-- 043 pg 341
-@ Walters 2020 Edited/Shaar HaYichud/Ch 03/Shaar HaYichud 043 Reb Hillel ch 3 pg 341.mp3
-Shaar HaYichud 043 Reb Hillel ch 3 pg 341.mp3:2865.42
-## Ch 4:95
-> Walters 2020 Edited/Shaar HaYichud/Ch 04
-- 044 part 1
-@ Walters 2020 Edited/Shaar HaYichud/Ch 04/Shaar HaYichud 044 ch 4 part 1.mp3
-Shaar HaYichud 044 ch 4 part 1.mp3:1875.36
-- 045 part 2
-@ Walters 2020 Edited/Shaar HaYichud/Ch 04/Shaar HaYichud 045 ch 4 part 2.mp3
-Shaar HaYichud 045 ch 4 part 2.mp3:1787.72
-## Ch 5:96
-> Walters 2020 Edited/Shaar HaYichud/Ch 05
-- 046 part 1
-@ Walters 2020 Edited/Shaar HaYichud/Ch 05/Shaar HaYichud 046 ch 5 part 1.mp3
-Shaar HaYichud 046 ch 5 part 1.mp3:1168.75
-- 047 part 2
-@ Walters 2020 Edited/Shaar HaYichud/Ch 05/Shaar HaYichud 047 ch 5 part 2.mp3
-Shaar HaYichud 047 ch 5 part 2.mp3:2757.5
-## Ch 6:97
-> Walters 2020 Edited/Shaar HaYichud/Ch 06
-- 048 part 1
-@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 048 ch 6 part 1.mp3
-Shaar HaYichud 048 ch 6 part 1.mp3:2034.43
-- 049 part 2
-@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 049 ch 6 part 2.mp3
-Shaar HaYichud 049 ch 6 part 2.mp3:1500.492
-- 050 part 3
-@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 050 ch 6 part 3.mp3
-Shaar HaYichud 050 ch 6 part 3.mp3:1778.05
-- 051 part 4
-@ Walters 2020 Edited/Shaar HaYichud/Ch 06/Shaar HaYichud 051 ch 6 part 4.mp3
-Shaar HaYichud 051 ch 6 part 4.mp3:1229.872
-## Ch 7:98
-> Walters 2020 Edited/Shaar HaYichud/Ch 07
-- 052 part 1
-@ Walters 2020 Edited/Shaar HaYichud/Ch 07/Shaar HaYichud 052 ch 7 part 1.mp3
-Shaar HaYichud 052 ch 7 part 1.mp3:1424.0
-- 053 part 2
-@ Walters 2020 Edited/Shaar HaYichud/Ch 07/Shaar HaYichud 053 ch 7 part 2.mp3
-Shaar HaYichud 053 ch 7 part 2.mp3:2181.87
-## Ch 8:99
-> Walters 2020 Edited/Shaar HaYichud/Ch 08
-- 054 part 1
-@ Walters 2020 Edited/Shaar HaYichud/Ch 08/Shaar HaYichud 054 ch 8 part 1.mp3
-Shaar HaYichud 054 ch 8 part 1.mp3:1504.2
-- 055 part 2
-@ Walters 2020 Edited/Shaar HaYichud/Ch 08/Shaar HaYichud 055 ch 8 part 2.mp3
-Shaar HaYichud 055 ch 8 part 2.mp3:1333.893515
-## Ch 9:100
-> Walters 2020 Edited/Shaar HaYichud
-- 056
-@ Walters 2020 Edited/Shaar HaYichud/Shaar HaYichud 056 ch 9.mp3
-Shaar HaYichud 056 ch 9.mp3:1591.599864
-## Ch 10:101
-> Walters 2020 Edited/Shaar HaYichud/Ch 10
-- 057 intro recap
-@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 057 ch 10 intro recap.mp3
-Shaar HaYichud 057 ch 10 intro recap.mp3:376.256145
-- 058 part 1
-@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 058 ch 10 part 1.mp3
-Shaar HaYichud 058 ch 10 part 1.mp3:1914.970975
-- 059 part 2
-@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 059 ch 10 part 2.mp3
-Shaar HaYichud 059 ch 10 part 2.mp3:1566.4
-- 060 part 3
-@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 060 ch 10 part 3.mp3
-Shaar HaYichud 060 ch 10 part 3.mp3:2268.2
-- 061 recap and extension
-@ Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 061 ch 10 recap and extension.mp3
-Shaar HaYichud 061 ch 10 recap and extension.mp3:1080.792789
-
 # Rabbi Benyamin Walters Other Classes - Edited:102
 teacher: Rabbi Benyamin Walters
 > Walters 2020 Edited
@@ -896,148 +994,13 @@ On The Essence of Chassidus ch 18 and 19.mp3:1563.0
 @ Walters 2020 Edited/On The Essence of Chassidus/On The Essence of Chassidus ch 20 and 21.mp3
 On The Essence of Chassidus ch 20 and 21.mp3:1532.7
 
-# Rabbi Benyamin Walters New Class (5784):104
-teacher: Rabbi Benyamin Walters
-## Ch 33:105
-> Walters 5784 Edited/Ch 33
-- 033.1 ch 33 part 1
-@ Walters 5784 Edited/Ch 33/033.1 Shaar HaYichud ch 33 part 1.mp3
-033.1 Shaar HaYichud ch 33 part 1.mp3:3699.5
-- 033.2 ch 33 part 2
-@ Walters 5784 Edited/Ch 33/033.2 Shaar HaYichud ch 33 part 2.mp3
-033.2 Shaar HaYichud ch 33 part 2.mp3:3643.8
-## Ch 34:106
-> Walters 5784 Edited
-- 034 ch 34
-@ Walters 5784 Edited/034 Shaar HaYichud ch 34.mp3
-034 Shaar HaYichud ch 34.mp3:5464.7
-## Ch 35:107
-> Walters 5784 Edited
-- 035 ch 35
-@ Walters 5784 Edited/035 Shaar HaYichud ch 35.mp3
-035 Shaar HaYichud ch 35.mp3:4584.7
-## Ch 36:108
-> Walters 5784 Edited
-- 036 ch 36
-@ Walters 5784 Edited/036 Shaar HaYichud ch 36 enhanced.mp3
-036 Shaar HaYichud ch 36 enhanced.mp3:2600.3
-## Ch 37:109
-> Walters 5784 Edited/Ch 37
-- 037.1 ch 37.1
-@ Walters 5784 Edited/Ch 37/037.1 Shaar HaYichud ch 37.1 enhanced.mp3
-037.1 Shaar HaYichud ch 37.1 enhanced.mp3:2077.5
-- 037.2 ch 37.2
-@ Walters 5784 Edited/Ch 37/037.2 Shaar HaYichud ch 37.2 enhanced.mp3
-037.2 Shaar HaYichud ch 37.2 enhanced.mp3:2474.6
-## Ch 38:110
-> Walters 5784 Edited
-- 038 ch 38
-@ Walters 5784 Edited/038 Shaar HaYichud ch 38 enhanced.mp3
-038 Shaar HaYichud ch 38 enhanced.mp3:3549.1
-## Ch 39:111
-> Walters 5784 Edited/Ch 39
-- 039 ch 39.1
-@ Walters 5784 Edited/Ch 39/039 Shaar HaYichud ch 39.1 enhanced.mp3
-039 Shaar HaYichud ch 39.1 enhanced.mp3:1444.0
-- 039 ch 39.2
-@ Walters 5784 Edited/Ch 39/039 Shaar HaYichud ch 39.2 enhanced.mp3
-039 Shaar HaYichud ch 39.2 enhanced.mp3:1484.5
-## Ch 40:112
-> Walters 5784 Edited/Ch 40
-- 040 ch 40.1
-@ Walters 5784 Edited/Ch 40/040 Shaar HaYichud ch 40.1 ehanced.mp3
-040 Shaar HaYichud ch 40.1 ehanced.mp3:3087.3
-- 040 ch 40.2
-@ Walters 5784 Edited/Ch 40/040 Shaar HaYichud ch 40.2 enhanced.mp3
-040 Shaar HaYichud ch 40.2 enhanced.mp3:1173.8
-## Ch 41:113
-> Walters 5784 Edited
-- 041 ch 41
-@ Walters 5784 Edited/041 Shaar HaYichud ch 41 enhanced.mp3
-041 Shaar HaYichud ch 41 enhanced.mp3:2795.4
-## Ch 42:114
-> Walters 5784 Edited
-- 042 ch 42
-@ Walters 5784 Edited/042 Shaar HaYichud ch 42 enhanced.mp3
-042 Shaar HaYichud ch 42 enhanced.mp3:2232.8
-## Ch 43:115
-> Walters 5784 Edited
-- 043 ch 43
-@ Walters 5784 Edited/043 Shaar HaYichud ch 43.mp3
-043 Shaar HaYichud ch 43.mp3:2569.7
-## Ch 44:116
-> Walters 5784 Edited
-- 044 ch 44
-@ Walters 5784 Edited/044 Shaar HaYichud ch 44.mp3
-044 Shaar HaYichud ch 44.mp3:4714.8
-## Ch 45:117
-> Walters 5784 Edited/Ch 45
-- 045 ch 45.1
-@ Walters 5784 Edited/Ch 45/045 Shaar HaYichud ch 45.1.mp3
-045 Shaar HaYichud ch 45.1.mp3:3133.8
-- 045 ch 45.2
-@ Walters 5784 Edited/Ch 45/045 Shaar HaYichud ch 45.2.mp3
-045 Shaar HaYichud ch 45.2.mp3:1281.4
-## Ch 46:118
-> Walters 5784 Edited/Ch 46
-- 046 ch 46.1
-@ Walters 5784 Edited/Ch 46/046 Shaar HaYichud ch 46.1.mp3
-046 Shaar HaYichud ch 46.1.mp3:3514.1
-- 046 ch 46.2
-@ Walters 5784 Edited/Ch 46/046 Shaar HaYichud ch 46.2.mp3
-046 Shaar HaYichud ch 46.2.mp3:2156.0
-## Ch 47:119
-> Walters 5784 Edited/Ch 47
-- 047 ch 47.1
-@ Walters 5784 Edited/Ch 47/047 Shaar HaYichud ch 47.1.mp3
-047 Shaar HaYichud ch 47.1.mp3:2266.3
-- 047 ch 47.2
-@ Walters 5784 Edited/Ch 47/047 Shaar HaYichud ch 47.2.mp3
-047 Shaar HaYichud ch 47.2.mp3:1270.3
-## Ch 48:120
-> Walters 5784 Edited
-- 048 ch 48
-@ Walters 5784 Edited/048 Shaar HaYichud ch 48.mp3
-048 Shaar HaYichud ch 48.mp3:3275.0
-## Ch 49:121
-> Walters 5784 Edited
-- 049 ch 49
-@ Walters 5784 Edited/049 Shaar HaYichud ch 49.mp3
-049 Shaar HaYichud ch 49.mp3:2759.4
-## Ch 50:122
-> Walters 5784 Edited
-- 050 ch 50
-@ Walters 5784 Edited/050 Shaar HaYichud ch 50.mp3
-050 Shaar HaYichud ch 50.mp3:2312.0
-## Ch 51:123
-> Walters 5784 Edited
-- 051 ch 51
-@ Walters 5784 Edited/051 Shaar HaYichud ch 51.mp3
-051 Shaar HaYichud ch 51.mp3:2519.6
-## Ch 52:124
-> Walters 5784 Edited
-- 052 ch 52
-@ Walters 5784 Edited/052 Shaar HaYichud ch 52.mp3
-052 Shaar HaYichud ch 52.mp3:3585.8
-## Ch 53:125
-> Walters 5784 Edited/Ch 53
-- 053 ch 53.1
-@ Walters 5784 Edited/Ch 53/053 Shaar HaYichud ch 53.1.mp3
-053 Shaar HaYichud ch 53.1.mp3:2351.8
-- 053 ch 53.2
-@ Walters 5784 Edited/Ch 53/053 Shaar HaYichud ch 53.2.mp3
-053 Shaar HaYichud ch 53.2.mp3:1086.5
-## Ch 54:126
-> Walters 5784 Edited
-- 054 ch 54 with siyum
-@ Walters 5784 Edited/054 Shaar HaYichud ch 54 with siyum.mp3
-054 Shaar HaYichud ch 54 with siyum.mp3:6005.5
+// Hidden and extra series: recordings that the series above have a newer or edited copy of.
+// Hidden ones are listed nowhere and extra ones behind "More"; the IDs of both still work.
+// Kept at the end of the file so apps that predate the flags list them last.
 
-// Extra series (unedited copies of the edited series above): still published, offered
-// behind "More". Kept at the end of the file so apps that predate 'extra' list them last.
 # Rabbi Benyamin Walters New Class (2020):75
 teacher: Rabbi Benyamin Walters
-extra
+hidden
 > Walters Shaar HaYichud Recordings 2020
 ## Ch 1:76
 - 001 intro
@@ -1217,3 +1180,44 @@ On The Essence of Chassidus ch 16 and 17.mp3:2126.99
 On The Essence of Chassidus ch 18 and 19.mp3:1562.990125
 - ch 20 and 21
 On The Essence of Chassidus ch 20 and 21.mp3:1539.05
+
+# Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10):127
+teacher: Rabbi Benyamin Walters
+hidden
+## Chapters 1 and 2:23
+### Chapter 1:24
+> Walters original 2
+09 - Chap- 1-1 Chochmah Binah Daas.mp3:711.21575
+10 - Chap- 1-2 Chochmah Binah Daas.mp3:835.40175
+11 - Chap- 1-3 Chochma Binah Daas.mp3:784.48925
+12 - Chap- 1-4  Chochmah Binah Daas.mp3:858.85975
+13 - Chap- 1-5 Chochmah Binah Daas.mp3:1008.228
+14 - Chap- 1-6 Chochmah Binah Daas.mp3:655.2875
+15 - Chap- 1-7 Chochmah Binah Daas.mp3:851.9635
+16 - Chap- 1-8 Chochmah Binah Daas.mp3:572.2965
+17 - Chap- 1-9 Chochmah Binah Daas.mp3:783.44425
+18 - Chap- 1-10 Chochmah Binah Daas (End).mp3:829.498
+
+### Chapter 2:25
+> Walters original 2
+19 - Chap- 2-1 Yisroel Saba and Tvunah .mp3:664.8745
+20 - Chap- 2-2 Yisroel Saba and Tvunah.mp3:564.277
+21 - Chap- 2-3 Yisroel Saba and Tvunah.mp3:617.67125
+22 - Chap- 2-4 Yisroel Saba and Tvunah.mp3:726.7585
+23 - Chap- 2-5 Yisroel Saba and Tvunah (End).mp3:841.48825
+
+##
+
+### Chapter 10:4
+> Walters original 1 compact
+07 - Chap- 10-1 Atmus Ohr Ein Sof (M).mp3:466.530667
+08 - Chap- 10-2 Atzmus Ohr Ein Sof (M).mp3:970.494667
+09 - Chap- 10-3 Atzmus Ohr Ein Sof (M).mp3:882.258667
+10 - Chap- 10-4  Atzmus Ohr Ein Sof (M).mp3:568.842667
+11 - Chap- 10-5  Atzmus Ohr Ein Sof (M).mp3:713.166667
+12 - Chap- 10-6 Atzmus Ohr Ein Sof (M).mp3:742.110667
+13 - Chap- 10-7  Atzmus Ohr Ein Sof (M).mp3:606.678667
+14 - Chap- 10-8  Atzmus Ohr Ein Sof (M).mp3:529.746667
+15 - Chap- 10-9  Atzmus Ohr Ein Sof (M).mp3:757.338667
+16 - Chap- 10-10  Atzmus Ohr Ein Sof (M) .mp3:877.794667
+17 - Chap- 10-11 Atzmus Ohr Ein Sof (M) (End).mp3:1033.170667

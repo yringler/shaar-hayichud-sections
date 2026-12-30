@@ -119,6 +119,24 @@ describe('teacher lines', () => {
   });
 });
 
+describe('hidden lines', () => {
+  it('marks a series hidden, and extra for clients that predate it', () => {
+    const r = parseClassesTxt('# A:1\n> f\n1.mp3\n# B:2\nteacher: X\nhidden\n2.mp3\n');
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(r.series.map((s) => [s.hidden, s.extra]), [[undefined, undefined], [true, true]]);
+  });
+
+  it('is only for a series, once, and not beside extra', () => {
+    const errs = (t: string) => parseClassesTxt(t).errors.map((e) => `${e.line}: ${e.message}`);
+    const place = "'hidden' must come directly after a '#' heading (after its 'teacher:' line, if any)";
+    assert.deepEqual(errs('# A:1\n## P:2\nhidden\n'), [`3: ${place}`]);
+    assert.deepEqual(errs('# A:1\n> f\nhidden\n'), [`3: ${place}`]);
+    assert.deepEqual(errs('# A:1\nhidden\nhidden\n'), ['3: series 1 is already marked hidden']);
+    assert.deepEqual(errs('# A:1\nextra\nhidden\n'), ["3: series 1 is marked extra; 'hidden' replaces 'extra'"]);
+    assert.deepEqual(errs('# A:1\nhidden\nextra\n'), ['3: section 1 is already marked extra']);
+  });
+});
+
 describe('extra lines', () => {
   const errs = (text: string) => parseClassesTxt(text).errors.map((e) => `${e.line}: ${e.message}`);
 
@@ -149,7 +167,7 @@ describe('extra lines', () => {
     assert.match(errs('# A:1\n## P:2\n##\nextra\n')[0]!, /^4: 'extra' must come directly after a heading/);
     assert.match(errs('# A:1\n- T\nextra\n> f\n1.mp3\n')[0]!, /^3: 'extra' must come directly after a heading/);
     assert.deepEqual(errs('# A:1\nextra\nextra\n'), ['3: section 1 is already marked extra']);
-    assert.deepEqual(errs('# A:1\nextra\nteacher: X\n'), ["3: 'teacher:' must come before 'extra'"]);
+    assert.deepEqual(errs('# A:1\nextra\nteacher: X\n'), ["3: 'teacher:' must come before 'extra' or 'hidden'"]);
   });
 });
 

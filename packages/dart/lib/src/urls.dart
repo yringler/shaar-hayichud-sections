@@ -101,7 +101,7 @@ class DataUrls {
   Uri get studyAdvancedIndex => _at('study/index-advanced.json');
 
   /// One study guide (either listing's), by study series id (`StudyIndexSeries.id`)
-  /// and chapter key, e.g. `walters-original`, `chapter_10` (404 when the
+  /// and chapter key, e.g. `walters`, `chapter_10` (404 when the
   /// series has none for it; prefer `StudyIndexChapter.path` with [resolve]).
   Uri studyGuide(String seriesId, String chapterKey) => _at(
     'study/${encodePathSegment(seriesId)}/${encodePathSegment(chapterKey)}.json',

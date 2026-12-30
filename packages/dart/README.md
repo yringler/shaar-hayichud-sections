@@ -42,6 +42,10 @@ group. `item.isExtra` is the item's own flag, set only on the marked node;
 `catalog.isEffectivelyExtra(id)` (or `catalog.effectivelyExtraIds()` for
 many lookups) also counts a marked ancestor.
 
+A **hidden** series (`series.isHidden`, always extra too) is one that another
+series replaces: list it nowhere. It is in the catalog only so that ids saved
+on a device still resolve.
+
 Chapter text is made of `TextLine`s, each with a stable `id` that is unique
 across all chapters and survives edits to the line. Alignments and study
 guides point at lines by that id alone; sections have no id.

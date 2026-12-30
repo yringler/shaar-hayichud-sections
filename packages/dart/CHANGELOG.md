@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0
+
+- Series can be hidden (`hidden` in `classes.txt`): listed nowhere, and in the
+  catalog only so that saved ids still resolve. Added `CatalogSection.hidden`
+  (`bool?`) and `CatalogSection.isHidden`. A hidden series is also `extra`, so
+  a client that reads only `extra` keeps it behind "More". Older files without
+  it still parse (null).
+
 ## 2.2.0
 
 - Catalog items can be marked extra (`extra` in `classes.txt`): still

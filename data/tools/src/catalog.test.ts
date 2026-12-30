@@ -43,6 +43,12 @@ describe('buildCatalog', () => {
     ]);
   });
 
+  it('emits hidden with extra, on the marked series only', () => {
+    const [s, t] = buildCatalog(parseClassesTxt('# S:1\n> F\na.mp3\n# T:2\nhidden\nb.mp3').series).series;
+    assert.equal('hidden' in s!, false);
+    assert.deepEqual([t!.hidden, t!.extra], [true, true]);
+  });
+
   it('emits extra only when true, on the marked section only', () => {
     const marked = buildCatalog(
       parseClassesTxt(['# S:1', '> F', 'a.mp3', '# T:2', 'extra', 'b.mp3', '## P:3', 'c.mp3'].join('\n')).series,

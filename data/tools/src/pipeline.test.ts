@@ -50,18 +50,23 @@ describe('build (real data/)', () => {
   it('keeps the ids lessons2 clients persist (lecture id = filename, section id = ":N")', () => {
     const catalog = readJson(path.join(out, 'v1/catalog.json')) as Catalog;
     assert.deepEqual(
-      catalog.series.map((s) => [s.id, s.title, s.extra === true]),
+      catalog.series.map((s) => [s.id, s.title, s.hidden ? 'hidden' : s.extra ? 'extra' : 'listed']),
       [
-        ['0', 'Rabbi Benyamin Walters Original Class', false],
-        ['37', 'Rabbi Markel Series (Advanced)', false],
-        ['90', 'Rabbi Benyamin Walters New Class (2020) - Edited', false],
-        ['102', 'Rabbi Benyamin Walters Other Classes - Edited', false],
-        ['104', 'Rabbi Benyamin Walters New Class (5784)', false],
-        // Unedited copies of 90 and 102: extra, and last for apps that predate the flag.
-        ['75', 'Rabbi Benyamin Walters New Class (2020)', true],
-        ['73', 'Rabbi Benyamin Walters Other Classes', true],
+        ['0', 'Rabbi Benyamin Walters', 'listed'],
+        ['37', 'Rabbi Markel Series (Advanced)', 'listed'],
+        ['102', 'Rabbi Benyamin Walters Other Classes - Edited', 'listed'],
+        // Recordings the series above have a newer or edited copy of: last for apps that predate the flags.
+        ['75', 'Rabbi Benyamin Walters New Class (2020)', 'hidden'],
+        ['73', 'Rabbi Benyamin Walters Other Classes', 'extra'],
+        ['127', 'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)', 'hidden'],
       ],
     );
+    // The three Walters recordings are one series, a class of the whole book:
+    // one heading per chapter, in order, with the ids they always had.
+    const walters = catalog.series[0]!.items.flatMap((p) => (p.type === 'section' ? p.items : [])).filter((i) => i.type === 'section');
+    const chapters = walters.filter((s) => /^Chapter \d+$/.test(s.title));
+    assert.deepEqual(chapters.map((s) => s.title), Array.from({ length: 54 }, (_, i) => `Chapter ${i + 1}`));
+    assert.deepEqual([chapters[0]!.id, chapters[9]!.id, chapters[10]!.id, chapters[53]!.id], ['91', '101', '5', '126']);
     const lectures = [...catalogLectures(catalog.series)];
     // Lectures whose file was renamed on the CDN keep their old id via an `@ id` line.
     const renamed = new Map([["84 - The Rebbe's Shaar Hayichud.mp3", '84 - The Rebbes Shaar Hayichud.mp3']]);

@@ -1,3 +1,26 @@
-# Cloudflare Pages redirects. Class transcript pages are no longer published:
-# send old links to the class list.
+# Cloudflare Pages redirects; the first matching line wins. Class transcript
+# pages are no longer published: send old links to the class list.
 /classes/transcripts/* /classes/ 301
+
+# Rabbi Walters' recordings were three series (original, 2020, 5784) until
+# December 2026; they are one now. A #class-<id> fragment survives a redirect,
+# and class boxes kept their ids.
+/classes/rabbi-benyamin-walters-original-class/chapters-10-15/* /classes/rabbi-benyamin-walters/chapters-11-15/ 301
+/classes/rabbi-benyamin-walters-original-class/chapters-1-and-2/* /classes/rabbi-benyamin-walters/chapters-1-10/ 301
+/classes/rabbi-benyamin-walters-original-class/* /classes/rabbi-benyamin-walters/:splat 301
+/classes/rabbi-benyamin-walters-new-class-2020-edited/ /classes/rabbi-benyamin-walters/ 301
+/classes/rabbi-benyamin-walters-new-class-2020-edited/* /classes/rabbi-benyamin-walters/chapters-1-10/ 301
+/classes/rabbi-benyamin-walters-new-class-2020/ /classes/rabbi-benyamin-walters/ 301
+/classes/rabbi-benyamin-walters-new-class-2020/* /classes/rabbi-benyamin-walters/chapters-1-10/ 301
+/classes/rabbi-benyamin-walters-new-class-5784/ /classes/rabbi-benyamin-walters/ 301
+/classes/rabbi-benyamin-walters-new-class-5784/* /classes/rabbi-benyamin-walters/chapters-33-54/ 301
+/outlines/rabbi-benyamin-walters-original-class/* /outlines/rabbi-benyamin-walters/ 301
+/outlines/rabbi-benyamin-walters-new-class-2020-edited/* /outlines/rabbi-benyamin-walters/ 301
+/outlines/rabbi-benyamin-walters-new-class-5784/* /outlines/rabbi-benyamin-walters/ 301
+/study/walters-original/* /study/walters/:splat 301
+/study/walters-2020/* /study/walters/:splat 301
+/study/walters-5784/* /study/walters/:splat 301
+# An installed app reads its saved study index once before it gets the new one.
+/data/v1/study/walters-original/* /data/v1/study/walters/:splat 301
+/data/v1/study/walters-2020/* /data/v1/study/walters/:splat 301
+/data/v1/study/walters-5784/* /data/v1/study/walters/:splat 301

@@ -159,6 +159,10 @@ test("resolveTeacher: by id, by key (any case), by a unique key prefix", () => {
   assert.equal(resolveTeacher(here, "rabbimarkel"), M);
   assert.equal(resolveTeacher(here, "Rabbi Markel"), M);
   assert.equal(resolveTeacher(here, "RabbiBenyaminWaltersOriginal"), W);
+  // A link from before the title was shortened.
+  const now = { id: "0", title: "Rabbi Benyamin Walters" };
+  assert.equal(resolveTeacher([M, now], "RabbiBenyaminWaltersOriginalClass"), now);
+  assert.equal(resolveTeacher([M, now], "RabbiBenyaminWaltersNewClass5784"), now);
   // Ambiguous, unknown, empty or absent: nothing.
   assert.equal(resolveTeacher(here, "RabbiBenyaminWalters"), undefined);
   assert.equal(resolveTeacher(here, "RabbiX"), undefined);

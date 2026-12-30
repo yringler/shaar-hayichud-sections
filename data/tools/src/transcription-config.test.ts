@@ -27,20 +27,18 @@ describe('transcription config', () => {
     }
   });
 
-  it('allows Walters Original, Markel Advanced, the edited 2020 series and 5784', () => {
+  it('allows the Walters class, its hidden originals, the edited other classes and Markel Advanced', () => {
     assert.deepEqual(TRANSCRIPTION_SERIES.map((s) => s.title).sort(), [
-      'Rabbi Benyamin Walters New Class (2020) - Edited',
-      'Rabbi Benyamin Walters New Class (5784)',
-      'Rabbi Benyamin Walters Original Class',
+      'Rabbi Benyamin Walters',
+      'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)',
       'Rabbi Benyamin Walters Other Classes - Edited',
       'Rabbi Markel Series (Advanced)',
     ]);
     const { inScope, outOfScope } = partitionByScope(all);
     const titles = (xs: typeof all) => [...new Set(xs.map((c) => c.ancestors[0]!.title))].sort();
     assert.deepEqual(titles(inScope), [
-      'Rabbi Benyamin Walters New Class (2020) - Edited',
-      'Rabbi Benyamin Walters New Class (5784)',
-      'Rabbi Benyamin Walters Original Class',
+      'Rabbi Benyamin Walters',
+      'Rabbi Benyamin Walters (original recordings of chapters 1, 2 and 10)',
       'Rabbi Benyamin Walters Other Classes - Edited',
       'Rabbi Markel Series (Advanced)',
     ]);

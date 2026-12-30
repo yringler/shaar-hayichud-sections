@@ -16,30 +16,34 @@ void main() {
   });
 
   test('series ids and order are stable', () {
-    // Ids are persisted by clients and must never change. The unedited 2020
-    // series (75, 73) are extra, and come last so apps that predate the flag
-    // list them after the edited copies (90, 102).
+    // Ids are persisted by clients and must never change. 90 and 104 are
+    // parts of 0 now. The recordings that others replace (75, 73, 127) come
+    // last so apps that predate the flags list them last.
     expect(catalog.series.map((s) => s.id), [
       '0',
       '37',
-      '90',
       '102',
-      '104',
       '75',
       '73',
+      '127',
     ]);
   });
 
-  test('the unedited 2020 series are extra, and only they are marked', () {
+  test('the replaced recordings are extra, and only they are marked', () {
     expect(catalog.series.where((s) => s.isExtra).map((s) => s.id), [
       '75',
       '73',
+      '127',
+    ]);
+    expect(catalog.series.where((s) => s.isHidden).map((s) => s.id), [
+      '75',
+      '127',
     ]);
     final marked = [
       ...catalog.allSections.where((s) => s.isExtra).map((s) => s.id),
       ...catalog.allLectures.where((l) => l.isExtra).map((l) => l.id),
     ];
-    expect(marked, ['75', '73']);
+    expect(marked, ['75', '73', '127']);
     final effective = catalog.effectivelyExtraIds();
     for (final s in catalog.series) {
       final under = {s.id, ...s.allSections.map((x) => x.id)}
@@ -48,6 +52,13 @@ void main() {
         expect(effective.contains(id), s.isExtra, reason: id);
         expect(catalog.isEffectivelyExtra(id), s.isExtra, reason: id);
       }
+    }
+  });
+
+  test('sections that were series or chapters of one are still there', () {
+    final byId = catalog.indexById();
+    for (final id in ['90', '91', '101', '104', '105', '126', '4', '24']) {
+      expect(byId[id], isA<CatalogSection>(), reason: id);
     }
   });
 
@@ -208,7 +219,7 @@ void main() {
     }
 
     visit(source);
-    expect(marked, ['75', '73']);
+    expect(marked, ['75', '73', '127']);
     expect(catalog.toJson(), source);
   });
 }
