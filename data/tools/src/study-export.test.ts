@@ -282,8 +282,7 @@ describe('build', () => {
         }
       }
     }
-    assert.ok(ids['advanced']!.includes('markel-advanced'));
-    assert.ok(!ids['public']!.includes('markel-advanced'));
+    assert.deepEqual(ids['public'], ['walters', 'markel-advanced'], 'in the catalog\'s order');
     assert.deepEqual(ids['public']!.filter((id) => ids['advanced']!.includes(id)), []);
   });
 });

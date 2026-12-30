@@ -755,7 +755,7 @@ with one of two keys (both is an error; neither leaves the series
 unpublished):
 
 - `"public": { "permission": "…", "date": "YYYY-MM-DD" }`: the teacher
-  allowed publication. Set it only on the teacher's word. Listed in
+  allowed publication, or the owner decided on it. Set it only on their word. Listed in
   `study/index.json`; the site renders the guides at `/study/` and links
   them from chapter pages, class boxes, outlines, /texts and search.
 - `"advanced": { "note": "…", "date": "YYYY-MM-DD" }`: published unlisted
@@ -763,9 +763,10 @@ unpublished):
   in `/data/v1/index.json`; the site renders the guides at `/advanced/`,
   noindex (meta and `X-Robots-Tag`), disallowed in `robots.txt`, out of the
   sitemap, feeds and search, and linked from nowhere (see
-  [site/CLAUDE.md](../site/CLAUDE.md#advanced-study-guide-pages)); the
-  lessons2 app shows them behind a hidden unlock. Its flags are applied
+  [site/CLAUDE.md](../site/CLAUDE.md#advanced-study-guide-pages)); no app
+  shows them. Its flags are applied
   exactly as for a public series; a flag without `reviewed` is a warning.
+  No series uses it today: Rabbi Markel's did until 2026-12-30.
 
 `yarn build-data` writes both tiers side by side, each guide in its
 **public edition** (`publicView()`: a block with `sensitivity` is replaced
@@ -779,7 +780,7 @@ tier, and the two indexes share one schema.
   (`schema/v1/study-index.schema.json`): `{ schemaVersion, series: [{ id,
   catalogSeriesId, teacher, title, chapters: [{ chapter, path, status,
   stale?, lectures: [{ id, start, end, continuesIn? }] }] }] }`, the
-  chapters in order, `path` relative to `/data/v1/`. A lecture's
+  chapters in order, the series in the catalog's, `path` relative to `/data/v1/`. A lecture's
   `start`/`end` are its part of the chapter in seconds (`chapterWordRange`,
   timed with the words the site plays; without an alignment, the span of the
   guide's own audio). `continuesIn` is the chapter the class reads on into,
@@ -817,9 +818,10 @@ warning, stale and erroring files).
 ### State (December 2026)
 
 Three series. `markel-advanced` (catalog series 37, 54 chapters) is
-`advanced`: published unlisted in its public edition; 193 of its 221
+`public` by the owner's decision (it was unlisted until 2026-12-30; the
+"advanced" in its id and title is the level of the class); 193 of its 221
 flags are `reviewed`, and the other 28 are published with their current
-action (the build warns about each). `walters` (catalog
+action. `walters` (catalog
 series 0, all 54 chapters) is `public` (Rabbi Walters gave permission); few
 of its flags are `reviewed`, and they decide what `/data/v1/study/` prints.
 It was three series until December 2026, one per recording (1-10, 11-32,

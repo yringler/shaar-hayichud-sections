@@ -285,5 +285,9 @@ export function exportStudy(dataDir: string, ctx: StudyContext, issues: readonly
     if (!seriesOk) continue;
     index.series.push({ id: series.id, catalogSeriesId: series.catalogSeriesId, teacher: series.teacher, title: series.title, chapters });
   }
+  // In the catalog's order, which is how the site and the apps list teachers.
+  const order = [...new Set([...ctx.lectures.values()].map((c) => c.ancestors[0]!.id))];
+  const at = (id: string): number => (order.includes(id) ? order.indexOf(id) : order.length);
+  index.series.sort((a, b) => at(a.catalogSeriesId) - at(b.catalogSeriesId));
   return { index, files, skipped };
 }

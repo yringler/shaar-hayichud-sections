@@ -17,13 +17,14 @@
       {{ $chapters = $chapters | append $key }}
     {{ end }}
     {{- /* A chapter with public study guides gets a badge per guide
-           (partials/study/index.html), beside its card. */}}
+           (partials/study/index.html), beside its card, with the teacher's
+           surname when there is more than one. */}}
     {{ $study := partialCached "study/index.html" . "study" }}
     {{ range sort $chapters }}
       {{ $numStr := replaceRE `^chapter_0*` "" . }}
       {{ $guides := index $study.chapters . }}
       <li{{ with $guides }} class="has-study"{{ end }}><a href="{{ printf "%s/texts/chapter-%s/" (cond (eq $lang "he") "/he" "") $numStr }}">Chapter {{ $numStr }}</a>
-        {{- with $guides }}<span class="study-badges">{{ range . }}<a class="study-badge" href="{{ .url }}" title="{{ $strings.study.guide }}: {{ .teacher }}">{{ $strings.study.badge }}</a>{{ end }}</span>{{ end -}}
+        {{- with $guides }}<span class="study-badges">{{ range . }}<a class="study-badge" href="{{ .url }}" title="{{ $strings.study.guide }}: {{ .teacher }}">{{ $strings.study.badge }}{{ if gt (len $guides) 1 }}: <bdi lang="en">{{ index (last 1 (split .teacher " ")) 0 }}</bdi>{{ end }}</a>{{ end }}</span>{{ end -}}
       </li>
     {{ end }}
   </ul>

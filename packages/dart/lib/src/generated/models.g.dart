@@ -2129,7 +2129,7 @@ final class StudyIndexSeries {
 
 /// Study guide listing (v1)
 ///
-/// Shape of /data/v1/study/index.json (the class series whose teacher allowed publication) and of /data/v1/study/index-advanced.json (the series published unlisted): for each series, each chapter's guide and the classes it is written from. A series is in one of the two, never both; every guide listed is in its public edition.
+/// Shape of /data/v1/study/index.json (the class series whose guides are listed) and of /data/v1/study/index-advanced.json (the series published unlisted): for each series, each chapter's guide and the classes it is written from. A series is in one of the two, never both; every guide listed is in its public edition.
 final class StudyIndex {
   const StudyIndex({required this.series});
 
