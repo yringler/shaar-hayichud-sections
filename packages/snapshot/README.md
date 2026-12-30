@@ -10,6 +10,13 @@ first launch:
 - `alignments/chapters/chapter_NN.json`: which classes read each line
 - `snapshot.txt`: `<version> <git sha> <UTC time>`, identifying the snapshot
 
+Two more are in the package but are not assets, so apps don't carry them. They
+are for programs that read the package's archive itself:
+
+- `study/index.json` and `study/<series>/chapter_NN.json`: the public study
+  guides
+- `outlines.json`: the published class outlines, in one file
+
 Parse the files with
 [`shaar_hayichud_data`](https://pub.dev/packages/shaar_hayichud_data). This
 package has no code beyond the asset paths and no Flutter dependency; a
