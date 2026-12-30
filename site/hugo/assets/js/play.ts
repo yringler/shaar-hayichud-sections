@@ -250,7 +250,7 @@ function initChapter(panel: HTMLElement, audio: HTMLAudioElement, url: string, a
   /**
    * The teacher the line buttons play: the `?teacher=` one when it covers the
    * chapter, else the saved one when it does, else the default teacher
-   * (Walters original class).
+   * (Rabbi Walters).
    */
   let wanted: Teacher | null = null;
 

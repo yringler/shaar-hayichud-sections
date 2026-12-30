@@ -305,7 +305,7 @@ export function chapterSeries(data: ChapterAlignments): { id: string; title: str
   return out;
 }
 
-/** Catalog series id of the default teacher (Rabbi Benyamin Walters Original Class). */
+/** Catalog series id of the default teacher (Rabbi Benyamin Walters). */
 export const DEFAULT_SERIES_ID = '0';
 
 /**
@@ -356,7 +356,11 @@ export function resolveTeacher<S extends { id: string; title: string }>(
   const exact = here.find((s) => key(s) === q);
   if (exact) return exact;
   const prefixed = here.filter((s) => key(s).startsWith(q));
-  return prefixed.length === 1 ? prefixed[0] : undefined;
+  if (prefixed.length > 0) return prefixed.length === 1 ? prefixed[0] : undefined;
+  // A link made before a series' title was shortened ("Rabbi Benyamin Walters
+  // Original Class", now "Rabbi Benyamin Walters").
+  const shortened = here.filter((s) => key(s) !== '' && q.startsWith(key(s)));
+  return shortened.length === 1 ? shortened[0] : undefined;
 }
 
 /**

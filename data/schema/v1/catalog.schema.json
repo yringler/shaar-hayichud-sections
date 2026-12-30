@@ -52,6 +52,10 @@
           "description": "Still published and reachable, but not offered by default: apps and the site list it after its siblings, behind a 'More' group. Present (as true) only on the marked section, from an 'extra' line in classes.txt; a section or lecture is effectively extra when it or any ancestor is marked.",
           "type": "boolean"
         },
+        "hidden": {
+          "description": "Top-level series only: listed nowhere, not even behind 'More', because another series has a newer or edited recording of the same classes. Published so that ids saved on devices (favorites, downloads) still resolve. Present only when true, always beside 'extra', from a 'hidden' line in classes.txt.",
+          "type": "boolean"
+        },
         "displayOrder": {
           "description": "0-based position among its siblings (sections and lectures share one sequence).",
           "type": "integer",

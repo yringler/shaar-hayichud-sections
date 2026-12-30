@@ -54,7 +54,9 @@ path on a chapter index's lectures were removed; the Dart package went to
 
 The catalog's optional `extra` flag (November 2026, Dart package 2.2.0) is
 an ordinary additive change: a client that does not know it ignores the key
-and lists the item among the others, in file order.
+and lists the item among the others, in file order. `hidden` (December 2026,
+Dart package 2.3.0) is additive too: a hidden series also carries `extra`, so
+an older client keeps it behind "More".
 
 Per-lecture files are listed by URL path, with the lecture ID percent-encoded
 like a catalog URL segment (`alignments/07%20-%20Chap-…mp3.json`). On disk in
@@ -128,7 +130,8 @@ and lines that start with `//`. Any other line must be one of these:
 | `### Title:N` | Starts a sub-section inside the current `##`, or inside the `#` if no `##` is open. |
 | `###` (bare) | Closes the current `###`. Later items attach to the open `##` or `#`. |
 | `teacher: Name` | Who teaches the series. Optional, at most once, directly after its `#` line. Series with the same teacher are one teacher to listeners: when the series a listener picked has no classes on a chapter, apps and the site quietly switch to another series of the same teacher there. Published as `teacher` on the catalog's series and on the lectures of `alignments/chapters/`. |
-| `extra` | Marks the heading it follows as extra: still published and reachable (its pages, URLs and IDs are unchanged), but not offered by default. Apps and the site list extra items after their siblings, collapsed behind "More". Optional, at most once, directly after any `#`, `##` or `###` heading (after its `teacher:` line, if any). It marks that section only; everything inside it is effectively extra too, so nothing inside may be marked again. Published as `"extra": true` on that section of the catalog (absent otherwise). Today the unedited Walters 2020 series (`:75`, `:73`) are extra, beside their edited copies; they sit at the end of the file so apps that predate the flag list them last. |
+| `extra` | Marks the heading it follows as extra: still published and reachable (its pages, URLs and IDs are unchanged), but not offered by default. Apps and the site list extra items after their siblings, collapsed behind "More". Optional, at most once, directly after any `#`, `##` or `###` heading (after its `teacher:` line, if any). It marks that section only; everything inside it is effectively extra too, so nothing inside may be marked again. Published as `"extra": true` on that section of the catalog (absent otherwise). Today the original recordings of Rabbi Walters' chapters 1, 2 and 10 (`:127`, "Original Series", which the 2020 ones replace) and the unedited copies of his other classes (`:73`) are extra; extra and hidden series sit at the end of the file so apps that predate the flags list them last. |
+| `hidden` | Marks a series that another one replaces with a newer or edited recording: listed nowhere, not even behind "More". The site makes no pages for it; it stays in the published catalog so that IDs saved on devices still resolve. Only directly after a `#` heading (after its `teacher:` line), instead of `extra`. Published as `"hidden": true` beside `"extra": true`, so an app that predates the flag keeps it behind "More". Today: the unedited 2020 class (`:75`). Do not add a hidden series to `audio-publish.json`, nor `:127`: its classes would be offered beside the newer ones on the chapter pages. |
 | `> folder/path` | Sets the CDN folder for the file lines that follow. It **persists** across headings until the next `>` line. It may contain `/`. |
 | `- Title` | Title for the **next** file line. Without one, the lecture is titled `Part N`, where N is its position among its parent's lectures. |
 | `@ lecture-id` | Explicit stable ID for the **next** file line. The rest of the line is the ID, spaces included. |
@@ -172,7 +175,8 @@ The build reports these as errors, with line numbers:
 - a `- Title` or `@ id` line with no file line after it
 - an `extra` line that is not directly after a heading (or its `teacher:`
   line), a second `extra` on one heading, a `teacher:` line after `extra`,
-  an `extra` section inside another extra section, or every series extra
+  an `extra` section inside another extra section, a `hidden` line below
+  the top level or beside `extra`, or every series extra or hidden
 - an unrecognised line
 
 ## Tools (`data/tools/`)
@@ -238,10 +242,10 @@ heading's `:N`; the tests check the title still matches `classes.txt`):
 
 | Series | Speaker labeling | Why |
 |--------|------------------|-----|
-| Rabbi Benyamin Walters Original Class (`:0`) | off (`num_speakers: 1`) | only Rabbi Walters is audible, even in Q and A |
+| Rabbi Benyamin Walters (`:0`, and its Original Series `:127`) | off (`num_speakers: 1`) | he is almost the only voice in all three recordings |
 | Rabbi Markel Series (Advanced) (`:37`) | off (`num_speakers: 1`) | students are audible, but auto-detection did not separate them (below) |
 
-A series not listed (today Walters New Class (2020) and Other Classes, which
+A series not listed (today the unedited Walters New Class (2020) and Other Classes, which
 need cleanup first) is refused; `--allow-out-of-scope` overrides, with
 speaker labeling off. Speaker labeling uses auto-detection rather than
 `num_speakers: 2`: Sofer recommends a fixed count only when it is known
@@ -272,14 +276,16 @@ For each lecture:
    one level at a time, matching existing folders by name (case-insensitively)
    under their parent. It is every heading the lecture sits under, at any depth
    (`#`, `##`, `###`), series first:
-   `Rabbi Benyamin Walters Original Class / Chapters 10-15 / Chapter 10`. A
+   `Rabbi Benyamin Walters / Chapters 11-15 / Chapter 11`. A
    lecture with its own `- Title` that sits next to sub-headings in its parent
    (the catalog shows it as a sibling of those headings) gets a folder named
    after its title: `Rabbi Markel Series (Advanced) / Part 1: Chapters 10-15 / Introduction`,
    `.../Part 2: Chapters 1-4 / Chapter 3`. Untitled lectures, and lectures in a
    heading with no sub-headings, stay in the heading's folder. If the catalog
    moves a lecture that already has a transcript, `yarn transcribe` warns on
-   skip; `--force` re-fetches it and moves it into the new folder.
+   skip; `--force` re-fetches it and moves it into the new folder. (Rabbi
+   Walters' transcripts are still in the folders of the three series he had
+   until December 2026; `sofer.folderPath` records where each one is.)
 3. The Sofer title is the catalog title plus the lecture ID in brackets, e.g.
    `Part 1 [07 - Chap- 10-1 Atmus Ohr Ein Sof (M).mp3]`. Before submitting, the
    tool looks for a transcription whose title ends in `[<lecture id>]` in that
@@ -807,16 +813,17 @@ Tests: `tools/src/study-export.test.ts` (phrase→line mapping, the index,
 trimming, both tiers, a series in neither or both, the unreviewed-flag
 warning, stale and erroring files).
 
-### State (November 2026)
+### State (December 2026)
 
-Four series. `markel-advanced` (catalog series 37, 54 chapters) is
+Three series. `markel-advanced` (catalog series 37, 54 chapters) is
 `advanced`: published unlisted in its public edition; 193 of its 221
 flags are `reviewed`, and the other 28 are published with their current
-action (the build warns about each). The three Walters series are
-`public` (Rabbi Walters gave permission): `walters-original` (catalog
-series 0, 25 chapters), `walters-2020` (10) and `walters-5784` (22), with
-82, 36 and 65 flags, few of them `reviewed`, which decide what
-`/data/v1/study/` prints. The earlier chapters were written from the
+action (the build warns about each). `walters` (catalog
+series 0, all 54 chapters) is `public` (Rabbi Walters gave permission); few
+of its flags are `reviewed`, and they decide what `/data/v1/study/` prints.
+It was three series until December 2026, one per recording (1-10, 11-32,
+33-54). `walters-original` keeps the guides of the original recordings of
+chapters 1, 2 and 10 (extra series 127), unpublished. The earlier chapters were written from the
 classes, reviewed against the transcripts by a second agent, migrated to
 class-only phrase translations and rewritten as guide prose. Nobody has
 yet listened to the audio against the blocks, and tapes with only Sofer's

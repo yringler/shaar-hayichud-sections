@@ -21,7 +21,7 @@
     {{ range $study.series }}
     <section class="study-series-card">
       <h2><a href="{{ .url }}">{{ .teacher }}</a></h2>
-      <p class="study-series-count">{{ .title }} · {{ len .chapters }} chapters</p>
+      <p class="study-series-count">{{ if ne .title .teacher }}{{ .title }} · {{ end }}{{ len .chapters }} chapters</p>
       <ul class="study-chapter-chips">
         {{- range .chapters }}
         <li><a href="{{ .url }}">Chapter {{ .number }}</a></li>
