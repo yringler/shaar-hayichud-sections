@@ -1536,9 +1536,8 @@ async function check(name, fn) {
     for (const g of studyGuides) assert.ok(fs.existsSync(path.join(PUBLIC, g.url, 'index.html')), g.url);
     const built = fs.readdirSync(path.join(PUBLIC, 'study'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
     assert.deepEqual(built.sort(), studyIndex.series.map((s) => s.id).sort(), 'study series pages = the public index');
-    // Markel (series 37) is advanced, not public; a series is in one index only.
-    assert.ok(!studyIndex.series.some((s) => s.id === 'markel-advanced' || s.catalogSeriesId === '37'), 'markel-advanced is not public');
-    assert.ok(advancedIndex.series.some((s) => s.id === 'markel-advanced'), 'index-advanced.json lists markel-advanced');
+    assert.deepEqual(studyIndex.series.map((s) => s.id), ['walters', 'markel-advanced'], "both teachers, in the catalog's order");
+    // A series is in one index only.
     assert.deepEqual(studyIndex.series.filter((s) => advancedIndex.series.some((a) => a.id === s.id)), []);
     // The study-beta export is gone.
     assert.ok(!fs.existsSync(path.join(PUBLIC, 'data', 'study-beta')));
@@ -1553,9 +1552,11 @@ async function check(name, fn) {
           if (/study-beta/.test(text)) leaks.push(`${rel}: study-beta`);
           // Every published guide, of either tier, is its public edition.
           if (rel.startsWith(path.join('data', 'v1', 'study')) && text.includes('"sensitivity"')) leaks.push(`${rel}: sensitivity`);
-          // Markel's guides are only where the advanced tier is.
-          const advancedPlace = rel.startsWith(`advanced${path.sep}`) || rel.startsWith(path.join('data', 'v1', 'study', 'markel-advanced')) || rel === path.join('data', 'v1', 'study', 'index-advanced.json');
-          if (/markel-advanced/.test(text) && !advancedPlace) leaks.push(`${rel}: markel-advanced`);
+          // An advanced series is named only where the advanced tier is.
+          for (const { id } of advancedIndex.series) {
+            const advancedPlace = rel.startsWith(`advanced${path.sep}`) || rel.startsWith(path.join('data', 'v1', 'study', id)) || rel === path.join('data', 'v1', 'study', 'index-advanced.json');
+            if (text.includes(id) && !advancedPlace) leaks.push(`${rel}: ${id}`);
+          }
         }
       }
     };
@@ -1566,8 +1567,7 @@ async function check(name, fn) {
     }
   });
 
-  await check('advanced pages: /advanced/ (the index), /advanced/<series>/ and each guide built, noindex (meta and header), out of robots, sitemap, RSS and search; nothing links in; no Markel study pill', async () => {
-    assert.ok(advancedGuides.length >= 20, `${advancedGuides.length} advanced guides`);
+  await check('advanced pages: /advanced/ (the index), /advanced/<series>/ and each guide built, noindex (meta and header), out of robots, sitemap, RSS and search; nothing links in', async () => {
     const advIndex = fs.readFileSync(path.join(PUBLIC, 'advanced', 'index.html'), 'utf8');
     for (const s of advancedIndex.series) assert.ok(new RegExp(`href="?/advanced/${s.id}/[" >]`).test(advIndex), `/advanced/ lists ${s.id}`);
     assert.ok(/<meta name="?robots"? content="?noindex/.test(advIndex), '/advanced/ is not noindex');
@@ -1607,14 +1607,15 @@ async function check(name, fn) {
     walkXml('');
     assert.ok(xmls.includes('sitemap.xml') && xmls.includes('index.xml'));
     for (const rel of xmls) assert.ok(!/shaarhayichudresources\.com\/advanced\//.test(fs.readFileSync(path.join(PUBLIC, rel), 'utf8')), `${rel} lists /advanced/`);
-    // No class box or chapter player offers Markel's guide.
-    for (const rel of allPages.filter((p) => p.startsWith(path.join('classes', 'rabbi-markel-series-advanced')))) {
-      assert.ok(!/>Study guide</.test(fs.readFileSync(path.join(PUBLIC, rel), 'utf8')), `${rel}: a Study guide pill`);
-    }
-    for (const rel of allPages.filter((p) => p.startsWith(`texts${path.sep}`) || p.startsWith(`he${path.sep}`))) {
-      const m = /data-study-guides="([^"]*)"/.exec(fs.readFileSync(path.join(PUBLIC, rel), 'utf8'));
-      if (m) assert.ok(!('37' in JSON.parse(decodeEntities(m[1]))), `${rel}: the chapter player offers Markel's guide`);
-    }
+  });
+
+  await check("study pages: Rabbi Markel's guides are offered like Rabbi Walters', and their old unlisted addresses redirect", async () => {
+    const boxes = allPages.filter((p) => p.startsWith(path.join('classes', 'rabbi-markel-series-advanced')));
+    assert.ok(boxes.some((rel) => /href="?\/study\/markel-advanced\/chapter-/.test(fs.readFileSync(path.join(PUBLIC, rel), 'utf8'))), 'no class box links a guide');
+    const chapter = fs.readFileSync(path.join(PUBLIC, 'texts', 'chapter-9', 'index.html'), 'utf8');
+    for (const id of ['walters', 'markel-advanced']) assert.ok(chapter.includes(`/study/${id}/chapter-9/`), `chapter 9 links ${id}`);
+    assert.deepEqual(Object.keys(JSON.parse(decodeEntities(/data-study-guides=(["'])(.*?)\1/.exec(chapter)[2]))).sort(), ['0', '37']);
+    assert.match(fs.readFileSync(path.join(PUBLIC, '_redirects'), 'utf8'), /^\/advanced\/markel-advanced\/\* \/study\/markel-advanced\/:splat 301$/m);
   });
 
   await check('study pages: every link to a study page (chapter pages, class boxes, outlines, /texts, nav) and every link on one (public or advanced) resolves to an existing page, id and class', async () => {
@@ -2281,10 +2282,10 @@ async function check(name, fn) {
         return [href.replace(/&t=\d+$/, ''), Math.abs(Number(/&t=(\d+)$/.exec(href)?.[1]) - t) <= 1];
       };
       assert.deepEqual(await pillT(), [`${g10.url}?class=${lectureSlug(first.id)}`, true]);
-      // A teacher with no public guide: no pill.
+      // Another teacher in the player: his guide.
       await page.selectOption('[data-listen-series]', '37');
       await page.waitForTimeout(300);
-      assert.equal(await pill.isVisible(), false);
+      assert.match(await pill.getAttribute('href'), /^\/study\/markel-advanced\/chapter-10\/\?class=/);
       await page.selectOption('[data-listen-series]', '0');
       await page.evaluate(() => document.querySelector('[data-listen-audio]').play());
       await seek(page, 125.6);
@@ -2410,9 +2411,8 @@ async function check(name, fn) {
       assert.equal(new URL(page.url()).searchParams.get('in'), 'text');
 
       const markel = await searchFor(page, 'tzimtzum', 's37');
-      assert.ok(markel.results.length > 0, 'a teacher filter: Markel\'s class topics');
-      // Markel's guides are advanced (unlisted): only his class topics are found.
-      for (const r of markel.results) assert.match(r.href, /^\/classes\//);
+      assert.ok(markel.results.length > 0, 'a teacher filter: Markel\'s class topics and guides');
+      for (const r of markel.results) assert.match(r.href, /^\/(classes|study\/markel-advanced)\//);
       assert.ok((await searchFor(page, 'ממלא וסובב')).results.length > 0, 'a prefixed glossary term in a multi-word query');
 
       // Typing updates the results and the URL.
@@ -2466,7 +2466,9 @@ async function check(name, fn) {
       assert.ok((await searchFor(page, 'צמצום', 'study')).results.length > 0, 'the Hebrew of the passages');
       assert.ok((await searchFor(page, 'hiyuli', 's0')).results.some((r) => r.kind === 'study'), 'under the teacher');
       assert.ok((await searchFor(page, 'hiyuli', 'classes')).results.every((r) => r.kind !== 'study'), 'not under All classes');
-      const hit = (await searchFor(page, 'hiyuli', 'study')).results[0];
+      // A passage the class passes over has nothing to play from.
+      const skipped = new Set(studyGuides.flatMap((g) => g.guide.sections.flatMap((s) => s.passages.filter((p) => p.skip).map((p) => `${g.url}#s-${p.lines[0]}`))));
+      const hit = (await searchFor(page, 'hiyuli', 'study')).results.find((r) => !skipped.has(r.href));
       await page.click(`.search-result a[href="${hit.href}"]`);
       await page.waitForURL(`${base}${hit.href}`);
       await page.waitForLoadState('load');

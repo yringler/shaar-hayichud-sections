@@ -24,3 +24,7 @@
 /data/v1/study/walters-original/* /data/v1/study/walters/:splat 301
 /data/v1/study/walters-2020/* /data/v1/study/walters/:splat 301
 /data/v1/study/walters-5784/* /data/v1/study/walters/:splat 301
+
+# Rabbi Markel's study guides were unlisted, under /advanced/, until December
+# 2026; they are listed with the others now.
+/advanced/markel-advanced/* /study/markel-advanced/:splat 301

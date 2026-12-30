@@ -82,7 +82,10 @@ void main() {
             .intersection(advanced.series.map((s) => s.id).toSet()),
         isEmpty,
       );
-      expect(advanced.series.map((s) => s.id), contains('markel-advanced'));
+      expect(
+        public.series.map((s) => s.id),
+        containsAll(['walters', 'markel-advanced']),
+      );
       for (final series in [...public.series, ...advanced.series]) {
         for (final ch in series.chapters) {
           final guide = parseStudyGuide(

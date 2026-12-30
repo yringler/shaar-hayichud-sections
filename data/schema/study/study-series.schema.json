@@ -26,7 +26,7 @@
       }
     },
     "public": {
-      "description": "Present when the teacher has allowed the series' study guides to be published. The data build then writes their public edition (sensitive blocks replaced by their `publishable` text, or left out) to dist/v1/study/, listed in study/index.json, and the site renders them under /study/. Not with `advanced`. Without either, the series is not published at all.",
+      "description": "Present when the teacher, or the owner of the series, has allowed its study guides to be published. The data build then writes their public edition (sensitive blocks replaced by their `publishable` text, or left out) to dist/v1/study/, listed in study/index.json, and the site renders them under /study/. Not with `advanced`. Without either, the series is not published at all.",
       "type": "object",
       "additionalProperties": false,
       "required": ["permission", "date"],
