@@ -33,3 +33,5 @@ dir: ltr
 
 <h2>Contact</h2>
 <p>Yehuda Ringler — <a href="mailto:yrappdev@gmail.com">yrappdev@gmail.com</a></p>
+
+<p><a href="/privacy/">Privacy policy</a> of this site and the app</p>
