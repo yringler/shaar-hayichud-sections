@@ -12,8 +12,8 @@ import 'generated/models.g.dart';
 /// starts later (the teacher is usually still explaining it).
 const double holdSeconds = 30;
 
-/// Catalog series id of the default teacher (Rabbi Benyamin Walters
-/// Original Class), used when no teacher has been chosen.
+/// Catalog series id of the default teacher (Rabbi Benyamin Walters,
+/// the whole book), used when no teacher has been chosen.
 const String defaultSeriesId = '0';
 
 /// Something with a time range in one recording, e.g. a line of a class's

@@ -1,9 +1,15 @@
 {{- /* Returns the class catalog generated from the repo's data/classes.txt
        (data/dist/v1/catalog.json, mounted as site.Data.v1.catalog).
-       Fails the build if the data build has not run. */ -}}
+       Fails the build if the data build has not run.
+       Series marked `hidden` are left out, so the site has no page, list or
+       link for them. seriesIndex params index this filtered list. */ -}}
 {{- $catalog := "" -}}
 {{- with site.Data.v1 }}{{ $catalog = .catalog }}{{ end -}}
 {{- if not $catalog -}}
   {{- errorf "class catalog missing: run the data build first (yarn build / yarn data in site/)" -}}
 {{- end -}}
-{{- return $catalog -}}
+{{- $series := slice -}}
+{{- range $catalog.series -}}
+  {{- if not .hidden }}{{ $series = $series | append . }}{{ end -}}
+{{- end -}}
+{{- return (dict "schemaVersion" $catalog.schemaVersion "cdnBase" $catalog.cdnBase "series" $series) -}}

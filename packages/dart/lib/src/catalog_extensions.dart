@@ -77,6 +77,14 @@ extension CatalogItemExtra on CatalogItem {
   bool get isExtra => extra ?? false;
 }
 
+/// The `hidden` flag on a series.
+extension CatalogSectionHidden on CatalogSection {
+  /// Whether this series is marked hidden (`hidden` in `classes.txt`): list it
+  /// nowhere, not even behind "More". Its items stay in the catalog so that
+  /// ids saved on a device still resolve. A hidden series is also extra.
+  bool get isHidden => hidden ?? false;
+}
+
 /// Tree walks over a [CatalogSection].
 extension CatalogSectionTree on CatalogSection {
   /// Direct child sections.

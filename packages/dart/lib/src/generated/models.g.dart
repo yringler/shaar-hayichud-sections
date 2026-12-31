@@ -345,6 +345,7 @@ final class CatalogSection implements CatalogItem {
     required this.title,
     this.teacher,
     this.extra,
+    this.hidden,
     required this.displayOrder,
     required this.lectureCount,
     required this.items,
@@ -371,6 +372,7 @@ final class CatalogSection implements CatalogItem {
       ),
       teacher: _opt(m["teacher"], (v) => _string(v, 'CatalogSection.teacher')),
       extra: _opt(m["extra"], (v) => _bool(v, 'CatalogSection.extra')),
+      hidden: _opt(m["hidden"], (v) => _bool(v, 'CatalogSection.hidden')),
       displayOrder: _int(
         _req(m, "displayOrder", 'CatalogSection.displayOrder'),
         'CatalogSection.displayOrder',
@@ -408,6 +410,9 @@ final class CatalogSection implements CatalogItem {
   @override
   final bool? extra;
 
+  /// Top-level series only: listed nowhere, not even behind 'More', because another series has a newer or edited recording of the same classes. Published so that ids saved on devices (favorites, downloads) still resolve. Present only when true, always beside 'extra', from a 'hidden' line in classes.txt.
+  final bool? hidden;
+
   /// 0-based position among its siblings (sections and lectures share one sequence).
   @override
   final int displayOrder;
@@ -426,6 +431,7 @@ final class CatalogSection implements CatalogItem {
     "title": title,
     if (teacher != null) "teacher": teacher,
     if (extra != null) "extra": extra,
+    if (hidden != null) "hidden": hidden,
     "displayOrder": displayOrder,
     "lectureCount": lectureCount,
     "items": [for (final e in items) e.toJson()],
@@ -440,6 +446,7 @@ final class CatalogSection implements CatalogItem {
           other.title == title &&
           other.teacher == teacher &&
           other.extra == extra &&
+          other.hidden == hidden &&
           other.displayOrder == displayOrder &&
           other.lectureCount == lectureCount &&
           _listEquals(other.items, items));
@@ -451,6 +458,7 @@ final class CatalogSection implements CatalogItem {
     title,
     teacher,
     extra,
+    hidden,
     displayOrder,
     lectureCount,
     Object.hashAll(items),
@@ -2121,7 +2129,7 @@ final class StudyIndexSeries {
 
 /// Study guide listing (v1)
 ///
-/// Shape of /data/v1/study/index.json (the class series whose teacher allowed publication) and of /data/v1/study/index-advanced.json (the series published unlisted): for each series, each chapter's guide and the classes it is written from. A series is in one of the two, never both; every guide listed is in its public edition.
+/// Shape of /data/v1/study/index.json (the class series whose guides are listed) and of /data/v1/study/index-advanced.json (the series published unlisted): for each series, each chapter's guide and the classes it is written from. A series is in one of the two, never both; every guide listed is in its public edition.
 final class StudyIndex {
   const StudyIndex({required this.series});
 

@@ -32,6 +32,8 @@ export interface CatalogSection {
    * marked section only; its descendants are effectively extra too.
    */
   extra?: boolean;
+  /** Top-level series only: listed nowhere, published so saved ids resolve. Emitted as true, always with `extra`. */
+  hidden?: boolean;
   displayOrder: number;
   lectureCount: number;
   items: CatalogItem[];
@@ -101,6 +103,7 @@ function convertSection(section: ParsedSection, displayOrder: number, cdnBase: s
     title: section.title,
     ...(section.teacher !== undefined ? { teacher: section.teacher } : {}),
     ...(section.extra ? { extra: true } : {}),
+    ...(section.hidden ? { hidden: true } : {}),
     displayOrder,
     lectureCount,
     items,

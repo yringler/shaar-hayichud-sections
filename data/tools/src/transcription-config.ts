@@ -32,9 +32,12 @@ export interface SeriesTranscriptionConfig {
 export const TRANSCRIPTION_SERIES: readonly SeriesTranscriptionConfig[] = [
   {
     seriesId: '0',
-    title: 'Rabbi Benyamin Walters Original Class',
+    title: 'Rabbi Benyamin Walters',
+    // Off everywhere: only he is audible on the original recordings (chapters
+    // 11-32). 2020 (1-10) has a few students on Zoom, like Markel, where
+    // auto-detect did not help; in 5784 (33-54) one student is rarely heard.
     speakers: { mode: 'off' },
-    note: 'Only Rabbi Walters is audible on the recordings, even in Q and A.',
+    note: 'One class made of the original, 2020 (edited) and 5784 recordings; the teacher is the main voice in all of them.',
   },
   {
     seriesId: '37',
@@ -46,30 +49,20 @@ export const TRANSCRIPTION_SERIES: readonly SeriesTranscriptionConfig[] = [
     note: 'Students are audible, but Sofer speaker labeling did not separate them on these tape recordings.',
   },
   {
-    seriesId: '90',
-    title: 'Rabbi Benyamin Walters New Class (2020) - Edited',
-    // Off to keep the whole edited set within budget; one teacher plus a few
-    // students on Zoom, like Markel, where auto-detect did not help.
-    speakers: { mode: 'off' },
-    note: 'Edited (chatter removed) copies of the 2020 Zoom classes; the teacher is the main voice.',
-  },
-  {
     seriesId: '102',
     title: 'Rabbi Benyamin Walters Other Classes - Edited',
     speakers: { mode: 'off' },
     note: 'Edited (chatter removed) copies of the 2020 other classes; the teacher is the main voice.',
   },
   {
-    seriesId: '104',
-    title: 'Rabbi Benyamin Walters New Class (5784)',
-    // One-on-one with a single student who is rarely heard; most files are
-    // monologues, so speaker labeling would add cost without benefit.
+    seriesId: '127',
+    title: 'Rabbi Benyamin Walters Original Series',
     speakers: { mode: 'off' },
-    note: 'One teacher and one student (chapters 33-54); the teacher is almost the only voice.',
+    note: 'Behind "More": the original recordings that the 2020 ones replace. Only Rabbi Walters is audible.',
   },
   // Not in scope: the unedited originals, "Rabbi Benyamin Walters New Class
   // (2020)" (:75) and "Rabbi Benyamin Walters Other Classes" (:73); their
-  // edited copies (:90, :102) are transcribed instead.
+  // edited copies (in :0, :102) are transcribed instead.
 ];
 
 /** The series config for a lecture (by its top-level heading), or undefined when out of scope. */

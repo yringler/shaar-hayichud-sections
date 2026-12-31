@@ -35,6 +35,12 @@ export interface ParsedSection {
    * not offered by default. Set on the marked section only, not its children.
    */
   extra?: true;
+  /**
+   * From a bare 'hidden' line after a series' heading (top-level only): still
+   * published, so saved ids resolve, but listed nowhere. Always with `extra`,
+   * so a client that predates it keeps the series behind "More".
+   */
+  hidden?: true;
   /** 0-based index of the heading line in the source. */
   line: number;
   items: ParsedItem[];
@@ -65,6 +71,7 @@ const TITLE = /^-\s+(.+)$/;
 const LECTURE_ID = /^@\s+(.+)$/;
 const TEACHER = /^teacher:\s*(.*)$/i;
 const EXTRA = /^extra$/i;
+const HIDDEN = /^hidden$/i;
 const FILE = /^(.*\.(?:mp3|m4a))(?::(\d+(?:\.\d+)?))?$/i;
 
 export const MEDIA_FILE = /\.(mp3|m4a)$/i;
@@ -85,7 +92,7 @@ export function parseClassesTxt(text: string): ParseResult {
   let folder: string | null = null;
   let pendingTitle: { text: string; line: number } | null = null;
   let pendingId: { text: string; line: number } | null = null;
-  // The heading whose 'teacher:' / 'extra' lines may still follow: set by a
+  // The heading whose 'teacher:' / 'extra' / 'hidden' lines may still follow: set by a
   // heading, cleared by any other line.
   let opened: ParsedSection | null = null;
 
@@ -107,9 +114,10 @@ export function parseClassesTxt(text: string): ParseResult {
     if (line === '' || line.startsWith('//')) return;
 
     const extra = EXTRA.test(line);
+    const hidden = HIDDEN.test(line);
     const teacher = TEACHER.exec(line);
     const justOpened = opened;
-    if (!extra && !teacher) opened = null;
+    if (!extra && !hidden && !teacher) opened = null;
 
     const heading = HEADING.exec(line);
     if (heading) {
@@ -159,7 +167,7 @@ export function parseClassesTxt(text: string): ParseResult {
         return error(index, "'teacher:' must come directly after a '#' heading");
       }
       if (top.teacher !== undefined) return error(index, `series ${top.id} already has a teacher`);
-      if (top.extra) return error(index, "'teacher:' must come before 'extra'");
+      if (top.extra) return error(index, "'teacher:' must come before 'extra' or 'hidden'");
       top.teacher = name;
       return;
     }
@@ -170,6 +178,17 @@ export function parseClassesTxt(text: string): ParseResult {
       }
       if (justOpened.extra) return error(index, `section ${justOpened.id} is already marked extra`);
       justOpened.extra = true;
+      return;
+    }
+
+    if (hidden) {
+      if (!justOpened || justOpened.level !== 1) {
+        return error(index, "'hidden' must come directly after a '#' heading (after its 'teacher:' line, if any)");
+      }
+      if (justOpened.hidden) return error(index, `series ${justOpened.id} is already marked hidden`);
+      if (justOpened.extra) return error(index, `series ${justOpened.id} is marked extra; 'hidden' replaces 'extra'`);
+      justOpened.extra = true;
+      justOpened.hidden = true;
       return;
     }
 

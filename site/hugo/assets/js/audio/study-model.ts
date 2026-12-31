@@ -258,6 +258,8 @@ export function studyAt(tl: StudyTimeline, t: number): StudyPosition {
     };
   };
 
+  // A class of the chapter that the guide has nothing timed from.
+  if (part && first === null && t >= part.end) return pos('after', null, { continuesIn: part.continuesIn ?? null });
   if ((part && t < part.start) || last === null) return pos('before', first?.passage ?? null, { readTo: null });
   // Past the part's end only items actually being said keep the page on this chapter (no hold).
   if (part && t >= part.end && !items.some((it) => it.start <= t && t < it.end)) {

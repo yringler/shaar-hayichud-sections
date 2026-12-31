@@ -87,7 +87,7 @@ const server = http.createServer((req, res) => {
 
 const lectureOf = (id) => chapter10.lectures.findIndex((l) => l.id === id);
 const refOf = (lineId, lecture) => chapter10.lines.find((l) => l.lineId === lineId)?.refs.find((r) => r.lecture === lecture);
-const WALTERS_1 = lectureOf('07 - Chap- 10-1 Atmus Ohr Ein Sof (M).mp3');
+const WALTERS_1 = lectureOf('Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 058 ch 10 part 1.mp3');
 const MARKEL_10 = lectureOf('002 Tape016-Side1-Ch10.mp3');
 
 async function newPage(browser, base, opts = {}) {
@@ -105,8 +105,13 @@ async function newPage(browser, base, opts = {}) {
     const headers = {};
     const range = route.request().headers()['range'];
     if (range) headers.range = range;
-    const response = await route.fetch({ url: `${base}/__media.mp3`, headers });
-    await route.fulfill({ response });
+    try {
+      const response = await route.fetch({ url: `${base}/__media.mp3`, headers });
+      await route.fulfill({ response });
+    } catch (e) {
+      // The page may close with a request in flight; that is not a failure.
+      if (!/disposed|closed/i.test(String(e))) throw e;
+    }
   });
   const page = await context.newPage();
   const errors = [];
@@ -201,7 +206,7 @@ async function check(name, fn) {
       assert.equal(await page.locator('.line:not([data-t]) ~ .line-play, .line-play + .line:not([data-t])').count(), 0);
       assert.equal(await page.locator('[data-listen-series] option').count(), 2);
       assert.deepEqual(await page.locator('[data-listen-series] option').allTextContents(), [
-        'Rabbi Benyamin Walters Original Class',
+        'Rabbi Benyamin Walters',
         'Rabbi Markel Series (Advanced)',
       ]);
       // Class selector shows only the chosen teacher's classes.
@@ -479,27 +484,27 @@ async function check(name, fn) {
   });
 
   await check('a class\'s first line after its intro: plays the line and offers the start; a short lead-in is played; later lines offer nothing', async () => {
-    const ch1 = readJson(path.join(DIST, 'alignments', 'chapters', 'chapter_01.json'));
-    const at = (id) => ch1.lectures.findIndex((l) => l.id === id);
-    const W11 = at('09 - Chap- 1-1 Chochmah Binah Daas.mp3');
-    const W17 = at('15 - Chap- 1-7 Chochmah Binah Daas.mp3');
-    const firstRef = (lineId, lecture) => ch1.lines.find((l) => l.lineId === lineId).refs.find((r) => r.lecture === lecture);
-    // The data this check relies on: 1-1 reads its first line at 1:04, 1-7 at 0:13.
-    assert.equal(ch1.lectures[W11].chapterStartSeconds, 0);
-    const intro = firstRef('xazelgse', W11);
-    const short = firstRef('wctxrksu', W17);
+    const ch12 = readJson(path.join(DIST, 'alignments', 'chapters', 'chapter_12.json'));
+    const at = (id) => ch12.lectures.findIndex((l) => l.id === id);
+    const W126 = at('29 - Chap- 12-6 Tzimtzum-Reshimu (M) (End).mp3');
+    const W123 = at('26 - Chap- 12-3  Tzimtzum-Reshimu (M).mp3');
+    const firstRef = (lineId, lecture) => ch12.lines.find((l) => l.lineId === lineId).refs.find((r) => r.lecture === lecture);
+    // The data this check relies on: 12-6 reads its first line at 0:57, 12-3 at 0:08.
+    assert.equal(ch12.lectures[W126].chapterStartSeconds, 0);
+    const intro = firstRef('l7ufifop', W126);
+    const short = firstRef('bsbnxd57', W123);
     assert.ok(intro.startSeconds >= 15 && short.startSeconds < 15 && short.startSeconds > 0);
     const { context, page, errors } = await newPage(browser, base);
-    await page.goto(`${base}/texts/chapter-1/`);
+    await page.goto(`${base}/texts/chapter-12/`);
     await page.waitForSelector('.line-play');
     const offer = page.locator('[data-listen-from-start]');
     assert.ok(await offer.isHidden());
 
-    await page.click('.line-play[data-line="xazelgse"]');
+    await page.click('.line-play[data-line="l7ufifop"]');
     await waitTime(page, intro.startSeconds);
-    assert.equal((await audioState(page)).src, ch1.lectures[W11].url);
+    assert.equal((await audioState(page)).src, ch12.lectures[W126].url);
     await offer.waitFor({ state: 'visible' });
-    assert.equal((await offer.textContent()).trim(), '⏮ From start of class (1:03 earlier)');
+    assert.equal((await offer.textContent()).trim(), '⏮ From start of class (0:57 earlier)');
     await page.screenshot({ path: path.join(shots, 'from-start-offer.png') });
     await offer.click();
     await waitTime(page, 0);
@@ -507,23 +512,24 @@ async function check(name, fn) {
     assert.equal((await audioState(page)).paused, false);
 
     // Offered again on a new tap, then dropped once playback is past the line.
-    await page.click('.line-play[data-line="xazelgse"]');
+    await page.click('.line-play[data-line="l7ufifop"]');
     await waitTime(page, intro.startSeconds);
     await offer.waitFor({ state: 'visible' });
     await seek(page, Math.max(intro.endSeconds, intro.startSeconds + 10) + 2);
     await offer.waitFor({ state: 'hidden' });
 
     // A lead-in under 15 s is played: from the start, nothing offered.
-    await page.click('.line-play[data-line="wctxrksu"]');
+    await page.click('.line-play[data-line="bsbnxd57"]');
     await waitTime(page, 0);
-    assert.equal((await audioState(page)).src, ch1.lectures[W17].url);
+    assert.equal((await audioState(page)).src, ch12.lectures[W123].url);
     await page.waitForTimeout(300);
     assert.ok(await offer.isHidden());
 
     // Any later line of a class plays from itself with nothing offered.
-    const later = ch1.lines.find((l) => l.refs.length === 1 && l.refs[0].lecture === W11 && l.refs[0].startSeconds > intro.startSeconds);
+    const only = (l) => l.refs.filter((r) => ch12.lectures[r.lecture].seriesId === '0');
+    const later = ch12.lines.find((l) => only(l).length === 1 && only(l)[0].lecture === W126 && only(l)[0].startSeconds > intro.startSeconds);
     await page.click(`.line-play[data-line="${later.lineId}"]`);
-    await waitTime(page, later.refs[0].startSeconds);
+    await waitTime(page, only(later)[0].startSeconds);
     assert.ok(await offer.isHidden());
     assert.deepEqual(errors, []);
     await context.close();
@@ -649,7 +655,7 @@ async function check(name, fn) {
       // No navigation (the fragment follows the playing line).
       assert.equal(page.url().replace(/#.*/, ''), url.replace(/#.*/, ''));
       assert.equal(await page.locator('[data-listen-select]').inputValue(), String(last));
-      assert.match(await page.locator('[data-listen-note]').textContent(), /last class of Rabbi Benyamin Walters Original Class on this chapter/);
+      assert.match(await page.locator('[data-listen-note]').textContent(), /last class of Rabbi Benyamin Walters on this chapter/);
 
       // Off: a class that ends stays. (The toggle shows only while playing.)
       await page.evaluate(() => document.querySelector('[data-listen-audio]').play());
@@ -677,14 +683,14 @@ async function check(name, fn) {
     await page.waitForSelector('.line-play');
     await page.screenshot({ path: path.join(shots, 'chapter10-phone-initial.png') });
     await page.tap('[data-follow-along]');
-    const r = refOf('4oeagnb6', lectureOf('08 - Chap- 10-2 Atzmus Ohr Ein Sof (M).mp3'));
-    await page.locator('.line-play[data-line="4oeagnb6"]').scrollIntoViewIfNeeded();
-    await page.tap('.line-play[data-line="4oeagnb6"]');
+    const r = refOf('wv6hpsfx', lectureOf('Walters 2020 Edited/Shaar HaYichud/Ch 10/Shaar HaYichud 059 ch 10 part 2.mp3'));
+    await page.locator('.line-play[data-line="wv6hpsfx"]').scrollIntoViewIfNeeded();
+    await page.tap('.line-play[data-line="wv6hpsfx"]');
     await waitTime(page, r.startSeconds);
     await noMenu(page);
     assert.equal((await audioState(page)).src, chapter10.lectures[r.lecture].url);
     await page.waitForTimeout(800);
-    assert.deepEqual(await discussing(page), ['4oeagnb6']);
+    assert.deepEqual(await discussing(page), ['wv6hpsfx']);
     // The docked bar stays compact: about a fifth of the screen at most.
     await page.screenshot({ path: path.join(shots, 'chapter10-phone-follow-along.png') });
     // The line is not in the chosen class, so the note explains the switch;
@@ -739,7 +745,7 @@ async function check(name, fn) {
     walk('');
     assert.deepEqual(leaks, []);
     // A class box links its study guide where the transcript link stood.
-    const html = fs.readFileSync(path.join(PUBLIC, 'classes', 'rabbi-benyamin-walters-original-class', 'chapters-10-15', 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(PUBLIC, 'classes', 'rabbi-benyamin-walters', 'chapters-1-10', 'index.html'), 'utf8');
     assert.match(html, />Study guide</);
     assert.ok(!/>Transcript</.test(html));
     const texts = fs.readFileSync(path.join(PUBLIC, 'texts', 'index.html'), 'utf8');
@@ -788,7 +794,7 @@ async function check(name, fn) {
   ]) {
     await check(`class list (${name}): preview plays from a line and follows; the reader keeps the class playing; Back returns`, async () => {
       const { context, page, errors } = await newPage(browser, base, { context: ctx });
-      const list = `${base}/classes/rabbi-benyamin-walters-original-class/chapters-10-15/`;
+      const list = `${base}/classes/rabbi-benyamin-walters/chapters-1-10/`;
       try {
         await page.goto(list);
         const entries = await page.evaluate(() => history.length);
@@ -915,13 +921,13 @@ async function check(name, fn) {
 
   await check('Autoplay next (class list): one synced toggle per box; the next box plays (across headings), scrolled into view unless the page was scrolled; the reader moves on (no new history entry) and is reachable while open', async () => {
     const { context, page, errors } = await newPage(browser, base);
-    const list = `${base}/classes/rabbi-benyamin-walters-original-class/chapters-10-15/`;
-    // Box 12 (chapter 11) stands in for a class without lesson text.
+    const list = `${base}/classes/rabbi-benyamin-walters/chapters-11-15/`;
+    // Box 13 (chapter 13) stands in for a class without lesson text.
     let plain = null;
     await context.route(list, async (route) => {
       const response = await route.fetch();
       const html = await response.text();
-      const m = [...html.matchAll(/<div class="?track"? id="?([^" >]+)"? data-lesson>/g)][12];
+      const m = [...html.matchAll(/<div class="?track"? id="?([^" >]+)"? data-lesson>/g)][13];
       plain = m[1];
       await route.fulfill({ response, body: html.replace(m[0], m[0].replace(' data-lesson>', '>')) });
     });
@@ -986,12 +992,12 @@ async function check(name, fn) {
       assert.equal(await page.evaluate(() => window.scrollY), y);
       await (await audioOf(7)).evaluate((a) => a.pause());
 
-      // The reader, open on the last class of chapter 10: the toggle is reachable in the docked player.
-      await boxes.nth(10).locator('a[data-lesson-open]').first().click();
+      // The reader, open on the last class of chapter 12: the toggle is reachable in the docked player.
+      await boxes.nth(11).locator('a[data-lesson-open]').first().click();
       const reader = page.locator('.reader');
       await reader.locator('.line.in-lesson').first().waitFor();
-      await (await audioOf(10)).evaluate((a) => a.play());
-      await toggles.nth(10).waitFor();
+      await (await audioOf(11)).evaluate((a) => a.play());
+      await toggles.nth(11).waitFor();
       const h = await page.evaluate(() => history.length);
       let reached = false;
       for (let i = 0; i < 40 && !reached; i++) {
@@ -1005,28 +1011,29 @@ async function check(name, fn) {
       assert.deepEqual(await states(), Array(n).fill(true));
       await page.screenshot({ path: path.join(shots, 'classes-reader-autoplay-desktop.png') });
 
-      // It ends: the reader moves on to the next lesson (chapter 11, the next heading), same history entry.
-      const title11 = (await boxes.nth(11).locator('.track-title').textContent()).trim();
-      await playToEnd(await audioOf(10));
-      await waitPlaying(11);
-      await page.waitForFunction((t) => document.querySelector('.reader-title').textContent.includes(t), title11);
+      // It ends: the reader moves on to the next lesson (chapter 13, the next heading), same history entry.
+      const title12 = (await boxes.nth(12).locator('.track-title').textContent()).trim();
+      await playToEnd(await audioOf(11));
+      await waitPlaying(12);
+      await page.waitForFunction((t) => document.querySelector('.reader-title').textContent.includes(t), title12);
       await reader.locator('.line.in-lesson').first().waitFor();
-      assert.deepEqual(await playing(), [11]);
+      assert.deepEqual(await playing(), [12]);
       assert.equal(await page.evaluate(() => history.length), h);
       assert.equal(await page.evaluate(() => history.state?.lessonReader), true);
       assert.ok(await reader.isVisible());
       assert.equal(await page.locator('.track.is-reading').count(), 1);
-      assert.equal(await boxes.nth(11).evaluate((b) => b.classList.contains('is-reading') && !b.querySelector('.track-player').closest('[inert]')), true);
-      assert.match(await reader.locator('.reader-title').textContent(), /Chapter 11/);
+      assert.equal(await boxes.nth(12).evaluate((b) => b.classList.contains('is-reading') && !b.querySelector('.track-player').closest('[inert]')), true);
+      assert.match(await reader.locator('.reader-title').textContent(), /Chapter 13/);
       assert.ok((await page.locator('.track[inert], .chapter-section[inert]').count()) > 0);
 
       // The next class has no lesson text: the reader closes (back over its entry) and it plays.
-      assert.equal(await boxes.nth(12).getAttribute('id'), plain);
-      await playToEnd(await audioOf(11));
-      await waitPlaying(12);
+      assert.equal(await boxes.nth(13).getAttribute('id'), plain);
+      await playToEnd(await audioOf(12));
+      await waitPlaying(13);
       await reader.waitFor({ state: 'hidden' });
-      assert.deepEqual(await playing(), [12]);
-      assert.equal(page.url(), list);
+      assert.deepEqual(await playing(), [13]);
+      // (The fragment may name the last line that was followed.)
+      assert.equal(page.url().split('#')[0], list);
       assert.equal(await page.evaluate(() => history.state), null);
       assert.equal(await page.locator('[inert]').count(), 0);
       assert.equal(await page.locator('.track.is-reading').count(), 0);
@@ -1065,7 +1072,7 @@ async function check(name, fn) {
         assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 0);
         await page.screenshot({ path: path.join(shots, `chapter10-phone-${name}-autoplay.png`) });
 
-        await page.goto(`${base}/classes/rabbi-benyamin-walters-original-class/chapters-10-15/`);
+        await page.goto(`${base}/classes/rabbi-benyamin-walters/chapters-1-10/`);
         const box = page.locator('.track').first();
         assert.equal(await box.locator('[data-autoplay-next]').isChecked(), true);
         await box.locator('audio').evaluate((a) => a.play());
@@ -1529,9 +1536,8 @@ async function check(name, fn) {
     for (const g of studyGuides) assert.ok(fs.existsSync(path.join(PUBLIC, g.url, 'index.html')), g.url);
     const built = fs.readdirSync(path.join(PUBLIC, 'study'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
     assert.deepEqual(built.sort(), studyIndex.series.map((s) => s.id).sort(), 'study series pages = the public index');
-    // Markel (series 37) is advanced, not public; a series is in one index only.
-    assert.ok(!studyIndex.series.some((s) => s.id === 'markel-advanced' || s.catalogSeriesId === '37'), 'markel-advanced is not public');
-    assert.ok(advancedIndex.series.some((s) => s.id === 'markel-advanced'), 'index-advanced.json lists markel-advanced');
+    assert.deepEqual(studyIndex.series.map((s) => s.id), ['walters', 'markel-advanced'], "both teachers, in the catalog's order");
+    // A series is in one index only.
     assert.deepEqual(studyIndex.series.filter((s) => advancedIndex.series.some((a) => a.id === s.id)), []);
     // The study-beta export is gone.
     assert.ok(!fs.existsSync(path.join(PUBLIC, 'data', 'study-beta')));
@@ -1546,9 +1552,11 @@ async function check(name, fn) {
           if (/study-beta/.test(text)) leaks.push(`${rel}: study-beta`);
           // Every published guide, of either tier, is its public edition.
           if (rel.startsWith(path.join('data', 'v1', 'study')) && text.includes('"sensitivity"')) leaks.push(`${rel}: sensitivity`);
-          // Markel's guides are only where the advanced tier is.
-          const advancedPlace = rel.startsWith(`advanced${path.sep}`) || rel.startsWith(path.join('data', 'v1', 'study', 'markel-advanced')) || rel === path.join('data', 'v1', 'study', 'index-advanced.json');
-          if (/markel-advanced/.test(text) && !advancedPlace) leaks.push(`${rel}: markel-advanced`);
+          // An advanced series is named only where the advanced tier is.
+          for (const { id } of advancedIndex.series) {
+            const advancedPlace = rel.startsWith(`advanced${path.sep}`) || rel.startsWith(path.join('data', 'v1', 'study', id)) || rel === path.join('data', 'v1', 'study', 'index-advanced.json');
+            if (text.includes(id) && !advancedPlace) leaks.push(`${rel}: ${id}`);
+          }
         }
       }
     };
@@ -1559,8 +1567,7 @@ async function check(name, fn) {
     }
   });
 
-  await check('advanced pages: /advanced/ (the index), /advanced/<series>/ and each guide built, noindex (meta and header), out of robots, sitemap, RSS and search; nothing links in; no Markel study pill', async () => {
-    assert.ok(advancedGuides.length >= 20, `${advancedGuides.length} advanced guides`);
+  await check('advanced pages: /advanced/ (the index), /advanced/<series>/ and each guide built, noindex (meta and header), out of robots, sitemap, RSS and search; nothing links in', async () => {
     const advIndex = fs.readFileSync(path.join(PUBLIC, 'advanced', 'index.html'), 'utf8');
     for (const s of advancedIndex.series) assert.ok(new RegExp(`href="?/advanced/${s.id}/[" >]`).test(advIndex), `/advanced/ lists ${s.id}`);
     assert.ok(/<meta name="?robots"? content="?noindex/.test(advIndex), '/advanced/ is not noindex');
@@ -1600,14 +1607,15 @@ async function check(name, fn) {
     walkXml('');
     assert.ok(xmls.includes('sitemap.xml') && xmls.includes('index.xml'));
     for (const rel of xmls) assert.ok(!/shaarhayichudresources\.com\/advanced\//.test(fs.readFileSync(path.join(PUBLIC, rel), 'utf8')), `${rel} lists /advanced/`);
-    // No class box or chapter player offers Markel's guide.
-    for (const rel of allPages.filter((p) => p.startsWith(path.join('classes', 'rabbi-markel-series-advanced')))) {
-      assert.ok(!/>Study guide</.test(fs.readFileSync(path.join(PUBLIC, rel), 'utf8')), `${rel}: a Study guide pill`);
-    }
-    for (const rel of allPages.filter((p) => p.startsWith(`texts${path.sep}`) || p.startsWith(`he${path.sep}`))) {
-      const m = /data-study-guides="([^"]*)"/.exec(fs.readFileSync(path.join(PUBLIC, rel), 'utf8'));
-      if (m) assert.ok(!('37' in JSON.parse(decodeEntities(m[1]))), `${rel}: the chapter player offers Markel's guide`);
-    }
+  });
+
+  await check("study pages: Rabbi Markel's guides are offered like Rabbi Walters', and their old unlisted addresses redirect", async () => {
+    const boxes = allPages.filter((p) => p.startsWith(path.join('classes', 'rabbi-markel-series-advanced')));
+    assert.ok(boxes.some((rel) => /href="?\/study\/markel-advanced\/chapter-/.test(fs.readFileSync(path.join(PUBLIC, rel), 'utf8'))), 'no class box links a guide');
+    const chapter = fs.readFileSync(path.join(PUBLIC, 'texts', 'chapter-9', 'index.html'), 'utf8');
+    for (const id of ['walters', 'markel-advanced']) assert.ok(chapter.includes(`/study/${id}/chapter-9/`), `chapter 9 links ${id}`);
+    assert.deepEqual(Object.keys(JSON.parse(decodeEntities(/data-study-guides=(["'])(.*?)\1/.exec(chapter)[2]))).sort(), ['0', '37']);
+    assert.match(fs.readFileSync(path.join(PUBLIC, '_redirects'), 'utf8'), /^\/advanced\/markel-advanced\/\* \/study\/markel-advanced\/:splat 301$/m);
   });
 
   await check('study pages: every link to a study page (chapter pages, class boxes, outlines, /texts, nav) and every link on one (public or advanced) resolves to an existing page, id and class', async () => {
@@ -2274,10 +2282,10 @@ async function check(name, fn) {
         return [href.replace(/&t=\d+$/, ''), Math.abs(Number(/&t=(\d+)$/.exec(href)?.[1]) - t) <= 1];
       };
       assert.deepEqual(await pillT(), [`${g10.url}?class=${lectureSlug(first.id)}`, true]);
-      // A teacher with no public guide: no pill.
+      // Another teacher in the player: his guide.
       await page.selectOption('[data-listen-series]', '37');
       await page.waitForTimeout(300);
-      assert.equal(await pill.isVisible(), false);
+      assert.match(await pill.getAttribute('href'), /^\/study\/markel-advanced\/chapter-10\/\?class=/);
       await page.selectOption('[data-listen-series]', '0');
       await page.evaluate(() => document.querySelector('[data-listen-audio]').play());
       await seek(page, 125.6);
@@ -2403,9 +2411,8 @@ async function check(name, fn) {
       assert.equal(new URL(page.url()).searchParams.get('in'), 'text');
 
       const markel = await searchFor(page, 'tzimtzum', 's37');
-      assert.ok(markel.results.length > 0, 'a teacher filter: Markel\'s class topics');
-      // Markel's guides are advanced (unlisted): only his class topics are found.
-      for (const r of markel.results) assert.match(r.href, /^\/classes\//);
+      assert.ok(markel.results.length > 0, 'a teacher filter: Markel\'s class topics and guides');
+      for (const r of markel.results) assert.match(r.href, /^\/(classes|study\/markel-advanced)\//);
       assert.ok((await searchFor(page, 'ממלא וסובב')).results.length > 0, 'a prefixed glossary term in a multi-word query');
 
       // Typing updates the results and the URL.
@@ -2459,7 +2466,9 @@ async function check(name, fn) {
       assert.ok((await searchFor(page, 'צמצום', 'study')).results.length > 0, 'the Hebrew of the passages');
       assert.ok((await searchFor(page, 'hiyuli', 's0')).results.some((r) => r.kind === 'study'), 'under the teacher');
       assert.ok((await searchFor(page, 'hiyuli', 'classes')).results.every((r) => r.kind !== 'study'), 'not under All classes');
-      const hit = (await searchFor(page, 'hiyuli', 'study')).results[0];
+      // A passage the class passes over has nothing to play from.
+      const skipped = new Set(studyGuides.flatMap((g) => g.guide.sections.flatMap((s) => s.passages.filter((p) => p.skip).map((p) => `${g.url}#s-${p.lines[0]}`))));
+      const hit = (await searchFor(page, 'hiyuli', 'study')).results.find((r) => !skipped.has(r.href));
       await page.click(`.search-result a[href="${hit.href}"]`);
       await page.waitForURL(`${base}${hit.href}`);
       await page.waitForLoadState('load');

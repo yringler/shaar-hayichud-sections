@@ -5,9 +5,9 @@
   "teacher": "Rabbi Yossi Markel",
   "title": "Rabbi Markel Series (Advanced)",
   "translation": "Only as Rabbi Markel translates each phrase while it is read in class, anchored to where he says it; a phrase he reads without translating has no English.",
-  "advanced": {
-    "note": "The series owner reviewed every chapter's sensitivity decisions and allowed publishing Rabbi Markel's study guides in their public edition, unlisted: on the site under /advanced/ and in the app behind a hidden unlock.",
-    "date": "2026-11-25"
+  "public": {
+    "permission": "The series owner decided to publish Rabbi Markel's study guides like any other, in their public edition; they were published unlisted from 2026-11-25, after a review of every chapter's sensitivity decisions.",
+    "date": "2026-12-30"
   },
   "chapterLectures": {
     "chapter_10": ["001 Intro.mp3"]

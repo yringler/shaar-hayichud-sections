@@ -196,6 +196,13 @@ describe('lecture contexts', () => {
     assert.deepEqual(r.errors, []);
   });
 
+  // The Walters recordings were transcribed as three series and combined into
+  // one (:0, its older originals :127) in December 2026. `sofer` records where
+  // a transcription really is in the Sofer account, so theirs keeps the old
+  // folder and title until `yarn transcribe --force` moves it there; dedup
+  // needs only the "[<lecture id>]" at the end of the title.
+  const RECOMBINED = new Set(['0', '127']);
+
   it('committed transcripts are in the Sofer folder the catalog gives them', () => {
     const paths = defaultPaths();
     const real = lectureContexts(parseClassesTxt(readFileSync(paths.classesTxt, 'utf8')).series);
@@ -203,6 +210,8 @@ describe('lecture contexts', () => {
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       const t = JSON.parse(readFileSync(path.join(dir, file), 'utf8')) as StoredTranscript;
       const ctx = real.find((c) => c.lecture.id === t.lectureId)!;
+      assert.ok(t.sofer.title.endsWith(`[${t.lectureId}]`), file);
+      if (RECOMBINED.has(ctx.ancestors[0]!.id)) continue;
       assert.deepEqual(t.sofer.folderPath, folderPathFor(ctx), file);
       assert.equal(t.sofer.title, soferTitleFor(ctx), file);
     }
