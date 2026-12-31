@@ -71,7 +71,7 @@ description: "The Shaar Hayichud Classes app for Android and iOS: the text, with
     <a href="https://apps.apple.com/us/app/shaar-hayichud-classes/id1542889125" rel="noopener"><img src="/img/badges/app-store.svg" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
     <a href="https://play.google.com/store/apps/details?id=org.yrappdev.shaar_hayichud" rel="noopener"><img src="/img/badges/google-play.png" alt="Get it on Google Play" width="134" height="40" loading="lazy"></a>
   </p>
-  <p>The app uses the same text and classes as this site. Questions or problems: <a href="mailto:yrappdev@gmail.com">yrappdev@gmail.com</a>.</p>
+  <p>The app uses the same text and classes as this site. Questions or problems: <a href="mailto:yrappdev@gmail.com">yrappdev@gmail.com</a>. <a href="/privacy/">Privacy policy</a>.</p>
   <p class="app-legal">Apple and the Apple logo are trademarks of Apple Inc. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
 </div>
