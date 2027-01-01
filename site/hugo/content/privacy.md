@@ -8,7 +8,7 @@ description: "What the Shaar Hayichud Classes app and this site keep, and what t
 <h1>Privacy Policy</h1>
 <p>Last updated: December 31, 2026</p>
 <p>This policy covers the <em>Shaar Hayichud Classes</em> app for Android and iOS, and this website, www.shaarhayichudresources.com. Both are published by Yehuda Ringler.</p>
-<p>In short: there are no ads and no tracking, the app needs no account, and what you save stays on your device unless you choose to sign in.</p>
+<p>In short: there is no advertising from others and no tracking, the app needs no account, and what you save stays on your device unless you choose to sign in.</p>
 
 <h2>The app</h2>
 
